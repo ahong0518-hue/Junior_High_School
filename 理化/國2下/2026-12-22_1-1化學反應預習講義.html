@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1-1 預習講義 認識化學反應</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='72' font-size='72' text-anchor='middle'%3E%E2%9A%97%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#333;--sub:#555;--line:#e0d8ca;--ac:#c0704a;--ac2:#4a7a6b;--ac3:#4a6b9a;--bad:#b0442e;--soft:#f3ece0;--hi:#fff7e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1f1d1a;--card:#2a2723;--ink:#eee;--sub:#bbb;--line:#4a443c;--ac:#e0916b;--ac2:#7fc4ad;--ac3:#8fb0e0;--bad:#ee8a74;--soft:#38342d;--hi:#3a3322}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","微軟正黑體","Noto Sans TC","PingFang TC",sans-serif;line-height:1.7;font-size:1.2rem}
+.wrap{max-width:860px;margin:0 auto;padding:10px 16px 110px}
+.tabs{display:flex;gap:8px;margin:2px 0 8px}
+.tabs button{flex:1;font-family:inherit;font-size:1.05rem;padding:9px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--ac3);border-color:var(--ac3);color:#fff;font-weight:700}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--sub)}
+.top select{font-family:inherit;font-size:.9rem;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:62%}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--ac2);width:0;transition:width .25s}
+.slide{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.slide.cur{display:block}
+.tag{display:inline-block;background:var(--ac3);color:#fff;border-radius:99px;padding:0 12px;font-size:.95rem}
+.tag.sup{background:var(--ac2)}.tag.pr{background:var(--ac)}
+h1{font-size:1.6rem;margin:6px 0 10px;line-height:1.35}
+.fig{max-width:100%;height:auto;display:block;margin:8px auto;max-height:330px;color:var(--ink)}
+.figs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.figs .fig{max-width:48%}
+.fig.big .lbl,.fig.big .lbl2,.fig.big .tI,.fig.big .tR,.fig.big .tF,.fig.big .tB{font-size:16px}
+@media (orientation:portrait) and (min-width:600px){.fig{max-height:46vh}}
+.txt{margin:8px 0}
+.txt b{color:var(--ac)}
+.txt ol,.txt ul{margin:6px 0;padding-left:1.4em}
+.txt li{margin:4px 0}
+.eq{font-size:1.5rem;font-weight:700;text-align:center;margin:8px 0;line-height:1.5}
+table.t{border-collapse:collapse;width:100%;font-size:1.02rem;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.t th{background:var(--soft)}
+.q{background:var(--hi);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0}
+.q .p{font-weight:700}
+details summary{cursor:pointer;color:var(--ac3);font-size:1rem}
+.q .a{padding:4px 0;color:var(--ac2);font-weight:700}
+.sheet{background:#fffbe3;border:2px dashed #d9b84a;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:1rem;color:#3d3a2c}
+.sheet b{color:#8a5a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sheet{background:#3b3722;border-color:#a88c2f;color:#eee}:root:not([data-theme=light]) .sheet b{color:#f0c860}}
+.src{font-size:.95rem;color:var(--sub);margin:-4px 0 10px}
+.ai{display:inline-block;background:#e6f0eb;color:#2f5d4f;border:1px solid var(--ac2);border-radius:6px;padding:0 6px;font-size:.95rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ai.re{background:#e8edf6;color:#344e78;border-color:var(--ac3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ai{background:#24352f;color:#9fd6c2}:root:not([data-theme=light]) .ai.re{background:#262f40;color:#a9c2ea}}
+.note{margin-top:12px;font-size:.95rem;color:var(--sub)}
+.note details{border-top:1px dashed var(--line);padding-top:6px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:12px;justify-content:center;z-index:5}
+.nav button{font-family:inherit;font-size:1.2rem;padding:12px 28px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-width:130px}
+.nav button.go{background:var(--ac);border-color:var(--ac);color:#fff}
+.nav button:disabled{opacity:.4}
+/* SVG 圖形 */
+.lbl{fill:currentColor;font-size:14px}.lbl2{fill:currentColor;font-size:15px;font-weight:700}
+.lbl,.lbl2,.tI,.tR,.tF{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.tI,.tR,.tF{font-size:14px;font-weight:700}
+.tI{fill:var(--ac)}.tR{fill:var(--ac3)}.tF{fill:var(--ac2)}
+.rI{stroke:var(--ac);stroke-width:3;fill:none}.rR{stroke:var(--ac3);stroke-width:3;fill:none}
+.rF{stroke:var(--ac2);stroke-width:2.2;stroke-dasharray:6 4;fill:none}
+.nl{stroke:var(--sub);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.ifc{stroke:currentColor;stroke-width:2.5}
+.ghostL{stroke:var(--sub);stroke-width:2;stroke-dasharray:4 4;fill:none}
+.q1,.q2,.q3,.q1d,.q2d,.q3d{stroke-width:2.4;fill:none}.q1,.q1d{stroke:var(--ac)}.q2,.q2d{stroke:var(--ac2)}.q3,.q3d{stroke:var(--ac3)}.q1d,.q2d,.q3d{stroke-dasharray:5 4;stroke-width:1.8}
+.axis{stroke:currentColor;stroke-width:1.5}.obj{stroke:currentColor;stroke-width:3.5}.img{stroke:var(--bad);stroke-width:3.5}.imgd{stroke:var(--bad);stroke-width:3;stroke-dasharray:6 4}
+.tB{fill:var(--bad);font-size:14px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.arcI{stroke:var(--ac);stroke-width:2;fill:none}.arcR{stroke:var(--ac3);stroke-width:2;fill:none}.arcF{stroke:var(--ac2);stroke-width:2;fill:none}.arcX{stroke:var(--sub);stroke-width:1.6;fill:none}
+@media print{body{background:#fff;color:#000}.nav,.top select,.bar,.tabs{display:none}.slide{display:block!important;break-inside:avoid;page-break-after:always;border:0}.wrap{padding:0}details{display:block}details>summary{display:none}}
+@media (max-width:560px){body{font-size:1.08rem}h1{font-size:1.4rem}.figs .fig{max-width:100%}.tabs button{font-size:.88rem;padding:8px 4px}.top{flex-direction:column;align-items:stretch;gap:4px}.top select{max-width:100%;width:100%}.nav{gap:8px;padding:8px 10px}.nav button{min-width:0;flex:1;padding:12px 6px;font-size:1.05rem;white-space:nowrap}}
+/* 手寫層 */
+.slide{position:relative}
+.ink-cv{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+body.ink .wrap{touch-action:none;padding-bottom:190px}
+.nav button.sm{min-width:0;padding:12px 16px}
+.nav button.inkon{background:var(--ac3);border-color:var(--ac3);color:#fff}
+.inkbar{position:fixed;left:0;right:0;bottom:68px;z-index:6;display:none;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px 10px;background:var(--card);border-top:1px solid var(--line)}
+body.ink .inkbar{display:flex}
+.inkbar button{font-family:inherit;font-size:1rem;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.inkbar button.on{border-color:var(--ac);background:var(--hi)}
+.inkbar label{font-size:.95rem;display:flex;align-items:center;gap:4px}
+.inkbar input{width:20px;height:20px}
+@media print{.inkbar{display:none!important}}
+/* 橫放（寬螢幕）：版面加寬，有圖的頁分左右兩欄，圖的高度跟著螢幕高度 */
+@media (orientation:landscape) and (min-width:900px){
+  .wrap{max-width:1280px;padding-top:6px}
+  .tabs{margin:0 0 4px}
+  .bar{margin:4px 0 8px}
+  .slide{padding:12px 22px}
+  .slide>h1{display:inline-block;margin:0 0 4px 10px;vertical-align:middle;font-size:1.5rem}
+  .src{margin:0 0 6px}
+  .slide>.tag{vertical-align:middle}
+  .sbody.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+  .sbody.tq{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .sbody.two .fig{max-height:calc(100vh - 280px);margin-top:4px}
+  .sbody.two .figs .fig{max-height:calc(50vh - 110px)}
+  .sbody:not(.two) .stxt{max-width:1000px;margin:0 auto}
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+}
+/* 橫放、螢幕比較矮（高解析平板、網址列佔掉高度）：字稍微縮小 */
+@media (orientation:landscape) and (min-width:900px) and (max-height:760px){
+  body{font-size:1.08rem;line-height:1.6}
+  .slide>h1{font-size:1.35rem}
+  .tabs button{padding:6px 8px;font-size:.98rem}
+  .q{padding:6px 12px;margin:7px 0}
+  .eq{font-size:1.35rem;margin:4px 0}
+  .sheet{padding:6px 10px;margin:7px 0}
+  .sbody.two .fig{max-height:calc(100vh - 265px)}
+  table.t{font-size:.95rem}table.t th,table.t td{padding:4px 6px}
+  .nav{padding:6px 14px}.nav button{padding:9px 24px}
+  .inkbar{bottom:58px}
+}
+
+/* 手寫顏色圓點 */
+.inkbar .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* ❓ 標記有問題 */
+.mk{font-family:inherit;font-size:.95rem;border:1.5px solid var(--line);background:var(--card);color:var(--sub);border-radius:99px;padding:1px 12px;cursor:pointer;vertical-align:middle;margin:0 0 4px 8px;line-height:1.6}
+.mk.on{background:#fde7ee;border-color:#e91e63;color:#ad1457;font-weight:700}
+.q .mq{float:right;margin:0 0 4px 8px;padding:0 10px}
+.q.flash{outline:3px solid #e91e63;outline-offset:2px}
+.qpanel{position:fixed;left:0;right:0;bottom:68px;z-index:7;display:none;max-height:55vh;overflow:auto;background:var(--card);border-top:2px solid #e91e63;padding:8px 16px 12px}
+body.qp .qpanel{display:block}
+.qph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.qph button{font-family:inherit;font-size:.95rem;margin-left:6px;padding:5px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.qpanel a{display:block;padding:8px 6px;border-bottom:1px dashed var(--line);color:var(--ink);text-decoration:none;cursor:pointer;font-size:1rem}
+.qpanel a.sub{padding-left:26px;color:var(--sub)}
+.qpanel .empty{color:var(--sub);padding:8px 6px;font-size:1rem}
+.nav button.qon{background:#e91e63;border-color:#e91e63;color:#fff}
+@media (orientation:landscape) and (min-width:900px) and (max-height:760px){.qpanel{bottom:58px}}
+@media print{.qpanel,.mk{display:none!important}}
+@media (max-width:560px){.nav button.sm{flex:0 0 auto;padding:12px 12px}.nav .lb{display:none}}
+
+/* 觀念釐清選擇題 */
+.mc{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.mo{font-family:inherit;font-size:1.05rem;text-align:left;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.5}
+.mo b{color:var(--ac3);margin-right:4px}
+.mo.ok{background:#e3f3ea;border-color:#2e8b57}
+.mo.no{background:#fde9e4;border-color:var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mo.ok{background:#1f3a2c}:root:not([data-theme=light]) .mo.no{background:#4a2a24}}
+.mcf{font-size:1rem;margin:4px 0}
+.mcf.good{color:#1f6b45}.mcf.bad{color:var(--bad)}.mcf .try{color:var(--sub)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mcf.good{color:#8fe0b4}}
+/* 數學：分數、指數 */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px}
+.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.fp{font-size:1.6em;vertical-align:middle;line-height:1}
+sup{line-height:0;font-size:.72em}
+.c1{color:var(--ac);font-weight:700}.c2{color:var(--ac3);font-weight:700}.c3{color:var(--ac2);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+.big-eq{font-size:1.6rem;text-align:center;margin:8px 0;line-height:1.9}
+.q .a .ex{font-weight:400;color:var(--ink)}
+
+/* 📌 定義卡 */
+.def{border:2px solid var(--ac);border-left-width:9px;background:var(--hi);border-radius:10px;padding:8px 14px;margin:8px 0 12px}
+.def .dh{font-weight:700;color:var(--ac);margin-bottom:2px}
+.def .eq{margin:4px 0 2px}
+/* 數學講義：圖在 1138×620 這類較窄的橫放畫面會縮到約 0.85 倍，圖內字放大到 18px 才不會低於 15px */
+.fig.big.x18 .lbl,.fig.big.x18 .lbl2{font-size:18px}
+
+/* 上下兩排逐欄對齊（COLS） */
+.cols{max-width:30em;margin:6px auto}
+.cols .cr{display:grid;text-align:center}
+.cols .cr{margin-bottom:8px;column-gap:8px}
+.cols .r1{font-size:1rem;white-space:nowrap}
+.hl{color:var(--ac3);font-weight:700}
+.pa{color:var(--sub);font-weight:400;font-size:.85em}
+
+.txt .rd,.rd{color:#d32f2f;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .txt .rd,:root:not([data-theme=light]) .rd{color:#ff8a80}}
+:root[data-theme=dark] .txt .rd,:root[data-theme=dark] .rd{color:#ff8a80}
+
+/* 全形逗號「，」：微軟正黑體把它放在字格正中間，看起來像乘號「·」。只有這個字改用微軟雅黑（逗號在左下角），其他字不變 */
+@font-face{font-family:"逗號";src:local("Microsoft YaHei"),local("微软雅黑"),local("Noto Sans SC"),local("PingFang SC");unicode-range:U+FF0C}
+body{font-family:"逗號","Microsoft JhengHei","微軟正黑體","Noto Sans TC","PingFang TC",sans-serif}
+
+.t.fx{table-layout:fixed}
+.t.fx td,.t.fx th{text-align:center}
+.t.nh td.rl{background:var(--soft);font-weight:700;width:24%}
+
+</style>
+</head>
+<body><nav class="jhs-nav" style="font-family:-apple-system,'Segoe UI','Microsoft JhengHei',sans-serif;font-size:0.85rem;padding:8px 14px;background:#eef1f6;border-bottom:1px solid #d7dde6;color:#2c3e50"><a href="../../index.html" style="color:#3d5a80;text-decoration:none">🏠 回首頁</a>&nbsp;›&nbsp;<a href="index.html" style="color:#3d5a80;text-decoration:none">⚗️ 國2下 理化</a>&nbsp;›&nbsp; 1-1 預習講義 認識化學反應</nav>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="top"><span>1-1 預習講義　認識化學反應</span><select id="jump" aria-label="跳到某一頁"></select></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div id="slides"></div>
+</div>
+<div class="inkbar" id="inkbar">
+  <button data-c="pu" class="on"><span class="dot" style="background:#7b1fa2"></span>紫</button><button data-c="pk"><span class="dot" style="background:#e91e63"></span>桃紅</button><button data-c="cy"><span class="dot" style="background:#0097a7"></span>青</button>
+  <button id="inkErase">🧽 橡皮擦</button><button id="inkUndo">↶ 復原</button><button id="inkClear">🗑 清這頁</button><button id="inkSpace">＋ 空白計算區</button>
+  <label><input type="checkbox" id="inkPen"> 只有筆能寫（手指用來捲動）</label>
+</div>
+<div class="qpanel" id="qpanel"><div class="qph"><b>❓ 標記有問題的地方</b><span><button id="qpClear">清除全部</button><button id="qpClose">✕ 關閉</button></span></div><div id="qpList"></div></div>
+<div class="nav"><button id="qpBtn" class="sm">❓<span class="lb"> 問題</span></button><button id="inkBtn" class="sm" aria-pressed="false">✏️<span class="lb"> 手寫</span></button><button id="prev">◀ 上一步</button><button id="next" class="go">下一步 ▶</button></div>
+
+<script>
+(function(){
+/* ===== 數學預習講義共用工具（分數／指數排版、選擇題 mc、表格）===== */
+var UID=0;
+function f1(x){return (Math.round(x*10)/10).toString();}
+function T(x,y,t,cls,anchor){return '<text class="'+(cls||'lbl')+'" x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(anchor||'start')+'">'+t+'</text>';}
+function P(b,e){return b+'<sup>'+e+'</sup>';}
+function fr(n,d){return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>';}
+function FP(n,d,e,neg){return '<span class="fp">(</span>'+(neg?'−':'')+fr(n,d)+'<span class="fp">)</span>'+(e!==undefined?'<sup>'+e+'</sup>':'');}
+/* 選擇題：選項順序依題目文字固定洗牌（每次開啟順序相同），避免正解總在同一個位置。用 Math.imul 做乘法，h*1103515245 超過 2^53 會失去低位元，洗牌會偏向 */
+function mc(q,o,a,w,exp){
+  var h=7,i,idx=o.map(function(_,k){return k;});
+  for(i=0;i<q.length;i++)h=(h*31+q.charCodeAt(i))>>>0;
+  for(i=idx.length-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;var j=(h>>>8)%(i+1),t=idx[i];idx[i]=idx[j];idx[j]=t;}
+  return [q,exp,{o:idx.map(function(k){return o[k];}),w:idx.map(function(k){return w[k];}),a:idx.indexOf(a)}];
+}
+function tbl(head,rows){
+  var h='<table class="t"><tr>'+head.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>';
+  rows.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr>';});
+  return h+'</table>';
+}
+function eq(h){return '<div class="eq">'+h+'</div>';}
+
+var AI='<span class="ai">💡 補充說明</span> ',RE='<span class="ai re">🔁 類題</span> ';
+
+/* 定義卡：單位、名詞的定義要一眼看到（頁面上方，粗框） */
+function DEF(term,body){return '<div class="def"><div class="dh">📌 定義：'+term+'</div>'+body+'</div>';}
+
+/* 多排、逐欄對齊（每欄置中）：COLS(排1, 排2, …)，每排是字串陣列；不要用全形空格對齊，字寬不同會歪。
+   HL(字)＝重點字上色；PA(字)＝括號裡可省略的部分（灰色） */
+function HL(x){return '<b class="hl">'+x+'</b>';}
+function PA(x){return '<span class="pa">('+x+')</span>';}
+function COLS(){var rs=Array.prototype.slice.call(arguments),n=rs[0].length,st=' style="grid-template-columns:repeat('+n+',minmax(2.6em,1fr))"';
+  return '<div class="eq cols">'+rs.map(function(r,k){return '<div class="cr r'+k+'"'+st+'>'+r.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>';}).join('')+'</div>';}
+
+/* RD(字)＝字首字母標紅（k、c、m、μ、n） */
+function RD(x){return '<b class="rd">'+x+'</b>';}
+
+/* ===== 八下 1-1 認識化學反應：圖形工具與共用（lib.js 已提供 UID、f1、T、mc、tbl、eq、DEF、AI、RE）===== */
+
+/* 化學式下標：HTML 用 F()，SVG 文字用 Fs()（字母或右括號後面的數字才是下標，開頭的係數不變） */
+function F(s){return s.replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>');}
+function Fs(s){
+  var parts=s.split(/([A-Za-z)]\d+)/),out='',down=false,i,m,p;
+  for(i=0;i<parts.length;i++){
+    p=parts[i];if(!p)continue;
+    m=/^([A-Za-z)])(\d+)$/.exec(p);
+    if(m){out+=(down?'<tspan dy="-4">'+m[1]+'</tspan>':m[1])+'<tspan dy="4" style="font-size:80%">'+m[2]+'</tspan>';down=true;}
+    else if(down){out+='<tspan dy="-4">'+p+'</tspan>';down=false;}
+    else out+=p;
+  }
+  return out;
+}
+
+function mk(id){return '<defs><marker id="'+id+'k" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0,1 L12,6.5 L0,12 Z" fill="currentColor"/></marker></defs>';}
+function SVG(W,H,aria){return '<svg class="fig big x18" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+aria+'">';}
+function LN(x1,y1,x2,y2,w,id,arrow,dash,col){return '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+(col||'currentColor')+'" stroke-width="'+(w||2.5)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+(arrow?' marker-end="url(#'+id+'k)"':'')+'/>';}
+function TC(x,y,t,col,anchor){return '<text class="lbl2" x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(anchor||'middle')+'"'+(col?' style="fill:'+col+'"':'')+'>'+t+'</text>';}
+function RC(x,y,w,h,fill,stroke,rx,op){return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(w)+'" height="'+f1(h)+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'"'+(op!==undefined?' fill-opacity="'+op+'"':'')+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';}
+function CI(x,y,r,fill,stroke,sw){return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+r+'" fill="'+fill+'" stroke="'+(stroke||'#333')+'" stroke-width="'+(sw||2)+'"/>';}
+
+/* 原子：有元素符號的彩色圓球 */
+var ATOM={H:['#ffffff','#555555','#222222',14],O:['#d9544a','#8a2f27','#ffffff',18],C:['#4d4d4d','#222222','#ffffff',18],N:['#4a6fb5','#263f6e','#ffffff',18]};
+function AT(x,y,e){var a=ATOM[e];return CI(x,y,a[3],a[0],a[1])+'<text class="lbl2" x="'+f1(x)+'" y="'+f1(y+6)+'" text-anchor="middle" style="fill:'+a[2]+';stroke:none">'+e+'</text>';}
+function MOL(x,y,kind){
+  var s='';
+  if(kind==='H2')s=AT(x-13,y,'H')+AT(x+13,y,'H');
+  if(kind==='O2')s=AT(x-16,y,'O')+AT(x+16,y,'O');
+  if(kind==='H2O')s=AT(x-21,y+13,'H')+AT(x+21,y+13,'H')+AT(x,y-4,'O');
+  if(kind==='CO2')s=AT(x-32,y,'O')+AT(x+32,y,'O')+AT(x,y,'C');
+  if(kind==='H2O2')s=AT(x-38,y-14,'H')+AT(x+38,y+14,'H')+AT(x-15,y,'O')+AT(x+15,y,'O');
+  return s;
+}
+function PLUS(x,y){return LN(x-9,y,x+9,y,3)+LN(x,y-9,x,y+9,3);}
+
+/* 分子、原子、化學式 */
+function molFig(){
+  var W=470,H=200,s=SVG(W,H,'氧分子、水分子、二氧化碳分子的模型');
+  s+=MOL(70,80,'O2')+MOL(215,80,'H2O')+MOL(375,80,'CO2');
+  s+=TC(70,140,Fs('O2'))+TC(215,140,Fs('H2O'))+TC(375,140,Fs('CO2'));
+  s+=TC(70,175,'氧分子')+TC(215,175,'水分子')+TC(375,175,'二氧化碳分子');
+  return s+'</svg>';
+}
+
+/* 原子重新排列：2H2 + O2 → 2H2O */
+function rearrangeFig(){
+  var id='r'+(++UID),W=470,H=250,s=SVG(W,H,'2 個氫分子和 1 個氧分子，原子重新排列成 2 個水分子')+mk(id);
+  s+=MOL(50,55,'H2')+MOL(50,135,'H2')+PLUS(106,95)+MOL(170,95,'O2');
+  s+=LN(222,95,282,95,3,id,true);
+  s+=MOL(365,50,'H2O')+MOL(365,135,'H2O');
+  s+=TC(105,200,'反應物','var(--ac)')+TC(365,200,'生成物','var(--ac3)');
+  s+=TC(105,232,'H 4 個、O 2 個')+TC(365,232,'H 4 個、O 2 個');
+  return s+'</svg>';
+}
+
+/* 反應式的結構 */
+function eqFig(){
+  var id='e'+(++UID),W=470,H=230,s=SVG(W,H,'反應式的結構：反應物、箭頭上下的條件、生成物')+mk(id);
+  s+=TC(65,115,'A ＋ B');
+  s+=LN(122,108,292,108,3,id,true);
+  s+=TC(207,90,'催化劑','var(--ac2)')+TC(207,135,'加熱 △、℃、atm','var(--ac2)');
+  s+=TC(385,115,'C↑ ＋ D↓');
+  s+=TC(65,55,'反應物','var(--ac)')+TC(385,55,'生成物','var(--ac3)');
+  s+=TC(207,55,'反應條件','var(--ac2)');
+  s+=TC(336,172,'↑ 氣體','var(--sub)')+TC(425,172,'↓ 沉澱','var(--sub)');
+  s+=TC(65,172,'寫在左邊','var(--sub)')+TC(207,212,'「→」讀作「生成」','var(--sub)');
+  return s+'</svg>';
+}
+
+/* 雙氧水分解：2H2O2 → 2H2O + O2 */
+function h2o2Fig(){
+  var id='p'+(++UID),W=480,H=250,s=SVG(W,H,'2 個雙氧水分子分解成 2 個水分子和 1 個氧分子')+mk(id);
+  s+=MOL(62,55,'H2O2')+MOL(62,135,'H2O2');
+  s+=LN(122,95,166,95,3,id,true);
+  s+=MOL(225,55,'H2O')+MOL(225,135,'H2O')+PLUS(300,95)+MOL(385,95,'O2');
+  s+=TC(62,195,'2'+Fs('H2O2'))+TC(225,195,'2'+Fs('H2O'))+TC(385,195,Fs('O2'));
+  s+=TC(62,232,'H 4、O 4','var(--ac)')+TC(305,232,'H 4、O 4','var(--ac)');
+  return s+'</svg>';
+}
+
+/* 沉澱：燒杯底部白色固體 */
+function precipFig(){
+  var id='b'+(++UID),W=380,H=260,s=SVG(W,H,'燒杯裡兩種水溶液混合後，底部出現白色沉澱')+mk(id),i;
+  s+=RC(60,90,160,130,'var(--ac3)',0,0,.16);
+  s+='<path d="M60 50 L60 225 L220 225 L220 50" fill="none" stroke="currentColor" stroke-width="3"/>';
+  var pts=[[80,214],[98,216],[116,212],[134,216],[152,213],[170,216],[188,212],[204,216],[90,201],[110,199],[128,201],[146,199],[164,201],[182,199],[198,201],[120,188],[155,187]];
+  for(i=0;i<pts.length;i++)s+=CI(pts[i][0],pts[i][1],8,'#ffffff','#888888',1.5);
+  s+=LN(200,195,262,170,1.8)+TC(268,160,'白色沉澱↓','','start')+TC(268,184,Fs('CaCO3'),'','start');
+  s+=TC(140,30,'兩種水溶液混合')+TC(140,250,'沉到杯底的固體','var(--sub)');
+  return s+'</svg>';
+}
+
+/* 加熱小蘇打的裝置 */
+function sodaFig(){
+  var W=470,H=300,s=SVG(W,H,'加熱碳酸氫鈉的裝置：試管口略向下，氣體通入澄清石灰水'),i;
+  /* 鐵架 */
+  s+=LN(30,40,30,262,5,0,false,0,'#888')+RC(8,262,110,12,'#888888',0,2)+LN(30,118,112,118,4,0,false,0,'#888');
+  /* 試管：左端（底）高、右端（口）低 */
+  s+='<g transform="rotate(10 140 118)">'+'<path d="M78 98 L228 98 L228 134 L78 134 Q58 116 78 98 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>';
+  for(i=0;i<9;i++)s+=CI(84+i*9,128-(i%2)*4,5,'#ffffff','#777777',1.2);
+  s+=RC(224,97,18,38,'#8a6d4b','#5a4530',2)+'</g>';
+  /* 橡皮管 */
+  s+='<path d="M244 139 C290 148 300 60 340 60 C382 60 376 120 376 240" fill="none" stroke="var(--ac2)" stroke-width="6"/>';
+  /* 第二支試管：石灰水 */
+  s+=RC(358,180,36,76,'#dfe6ee',0,8,.85)+'<path d="M356 150 L356 248 Q356 262 376 262 Q396 262 396 248 L396 150" fill="none" stroke="currentColor" stroke-width="2.5"/>';
+  /* 酒精燈 */
+  s+='<path d="M98 228 L172 228 Q184 252 162 262 L108 262 Q86 252 98 228 Z" fill="#cfd8e3" fill-opacity=".6" stroke="currentColor" stroke-width="2.2"/>'+RC(126,212,18,16,'#999999',0,2);
+  s+='<path d="M135 162 Q152 188 143 208 L127 208 Q118 188 135 162 Z" fill="#f0a030" stroke="#c0641e" stroke-width="1.8"/>';
+  s+=TC(76,66,'小蘇打','','start')+LN(100,72,100,104,1.6);
+  s+=TC(216,66,'試管口略向下','var(--bad)','start')+LN(240,72,232,104,1.6,0,false,0,'var(--bad)');
+  s+=TC(300,34,'橡皮管','var(--ac2)','middle');
+  s+=TC(350,285,'澄清石灰水','','middle')+TC(137,290,'酒精燈','','middle');
+  return s+'</svg>';
+}
+
+/* ----- 考題用的分子圖（黑白，和講義一樣）：放在白色底上，深色模式也看得清楚 ----- */
+function PAPER(x,y,w,h){return RC(x,y,w,h,'#ffffff','#bbbbbb',10);}
+function WB(x,y,r){return CI(x,y,r,'#ffffff','#111111',2.2);}
+function BK(x,y,r){return CI(x,y,r,'#111111','#111111',1);}
+function PT(x,y,t,anchor){return '<text class="lbl2" x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(anchor||'middle')+'" style="fill:#111;stroke:none">'+t+'</text>';}
+function PARROW(x1,y,x2){return LN(x1,y,x2-8,y,3,0,false,0,'#111')+'<path d="M'+(x2-12)+' '+(y-7)+' L'+x2+' '+y+' L'+(x2-12)+' '+(y+7)+' Z" fill="#111"/>';}
+function PPLUS(x,y){return LN(x-8,y,x+8,y,3,0,false,0,'#111')+LN(x,y-8,x,y+8,3,0,false,0,'#111');}
+
+/* 演練 1：哈伯法四個選項 */
+function q1Fig(){
+  var W=470,H=420,s=SVG(W,H,'四個選項的分子圖')+PAPER(2,2,466,416);
+  function vpair(x,y,b){return b?BK(x,y-10,11)+BK(x,y+10,11):WB(x,y-9,9)+WB(x,y+9,9);}
+  function cluster(x,y,n){var o='';if(n===3)o+=WB(x,y-19,8);if(n>=2)o+=WB(x-17,y+11,8)+WB(x+17,y+11,8);if(n===1)o+=WB(x+15,y+9,8);return BK(x,y,13)+o;}
+  /* (A) */
+  s+=PT(26,26,'(A)')+vpair(40,60,0)+vpair(64,95,0)+vpair(40,130,0)+PPLUS(96,95)+vpair(128,95,1)+PARROW(152,95,196)+cluster(270,58,3)+cluster(230,132,3);
+  /* (B) */
+  s+=PT(344,26,'(B)')+WB(340,95,10)+PPLUS(368,95)+BK(396,95,13)+PARROW(414,95,440)+BK(450,90,10)+WB(459,103,7);
+  s+=LN(10,170,460,170,1.5,0,false,'5 5','#bbb');
+  /* (C) */
+  s+=PT(26,198,'(C)')+vpair(52,260,0)+PPLUS(90,260)+vpair(126,260,1)+PARROW(152,260,196)+cluster(236,232,1)+cluster(236,292,1);
+  /* (D) */
+  s+=PT(26,338,'(D)')+vpair(72,348,0)+vpair(72,392,0)+PPLUS(108,370)+vpair(146,370,1)+PARROW(172,370,216)+cluster(286,348,2)+cluster(252,392,2);
+  return s+'</svg>';
+}
+
+/* 演練 5：⊗、○ 分子圖 */
+function q5Fig(){
+  var W=420,H=300,s=SVG(W,H,'2 盒雙原子分子加 1 盒雙原子分子，生成 4 個三原子分子');
+  function X(x,y){return WB(x,y,12)+LN(x-8,y-8,x+8,y+8,2,0,false,0,'#111')+LN(x-8,y+8,x+8,y-8,2,0,false,0,'#111');}
+  function O(x,y){return WB(x,y,12);}
+  function box(x,y){return RC(x,y,108,108,'#ffffff','#333333',0);}
+  s+=PAPER(2,2,416,296);
+  s+=box(20,20)+box(134,20)+PPLUS(270,74)+box(292,20);
+  [20,134].forEach(function(bx){s+=X(bx+26,44)+X(bx+44,62)+X(bx+62,98)+X(bx+86,98);});
+  s+=O(318,44)+O(336,62)+O(354,98)+O(378,98);
+  s+=PARROW(36,210,96);
+  s+=box(120,156)+box(238,156);
+  [120,238].forEach(function(bx){
+    s+=X(bx+18,212)+O(bx+36,194)+X(bx+56,194);
+    s+=X(bx+52,244)+O(bx+72,238)+X(bx+88,220);
+  });
+  return s+'</svg>';
+}
+
+/* 演練 9：甲分解成乙和丙（A 深色、B 淺色） */
+function q9Fig(){
+  var W=420,H=270,s=SVG(W,H,'甲分子分解成乙分子和丙分子');
+  function A_(x,y,r){return CI(x,y,r,'#555555','#222222',1.5);}
+  function B_(x,y,r){return CI(x,y,r,'#d8d8d8','#555555',1.8);}
+  function yi(x,y){return B_(x,y,18)+A_(x+24,y+8,12)+A_(x+4,y+26,12);}
+  s+=PAPER(2,2,416,266);
+  s+=PT(50,116,'？')+PARROW(90,108,160);
+  s+=yi(198,56)+yi(198,128)+PPLUS(280,108)+B_(345,90,18)+B_(345,126,18);
+  s+=PT(50,198,'甲')+PT(208,198,'乙')+PT(345,198,'丙');
+  s+=A_(100,238,12)+PT(120,244,'表 A 原子','start')+B_(246,238,14)+PT(268,244,'表 B 原子','start');
+  return s+'</svg>';
+}
+
+/* 演練 14：雙氧水分解（黑＝氧，白＝氫） */
+function q14Fig(){
+  var W=420,H=250,s=SVG(W,H,'2 個雙氧水分子分解成 1 個氧分子和 2 個水分子');
+  function h2o2(x,y,fl){return WB(x-37,y-13*fl,11)+WB(x+37,y+13*fl,11)+BK(x-14,y,17)+BK(x+14,y,17);}
+  function h2o(x,y){return WB(x-22,y+15,11)+WB(x+22,y+15,11)+BK(x,y-4,19);}
+  s+=PAPER(2,2,416,246);
+  s+=h2o2(70,65,1)+h2o2(70,175,-1)+PARROW(130,120,185);
+  s+=BK(215,100,19)+BK(215,132,19)+PPLUS(268,118)+h2o(340,60)+h2o(340,165);
+  s+=PT(70,232,Fs('H2O2'))+PT(215,232,Fs('O2'))+PT(340,232,Fs('H2O'));
+  return s+'</svg>';
+}
+
+/* 精選範例 2 類題：甲、乙、丙 */
+function ex2Fig(){
+  var W=430,H=200,s=SVG(W,H,'甲是兩個黑原子的分子，乙是兩個白原子的分子，丙是一個黑原子接三個白原子');
+  s+=PAPER(2,2,426,196);
+  s+=RC(24,24,110,110,'none','#333333')+RC(160,24,110,110,'none','#333333')+RC(296,24,110,110,'none','#333333');
+  s+=BK(66,66,17)+BK(92,92,17);
+  s+=WB(198,79,17)+WB(232,79,17);
+  s+=BK(351,82,19)+WB(351,50,15)+WB(321,100,15)+WB(381,100,15);
+  s+=PT(79,166,'甲')+PT(215,166,'乙')+PT(351,166,'丙');
+  return s+'</svg>';
+}
+
+/* 作業解答的一題：題號、題目、答案、詳解 */
+function HW(no,q,ans,ex){return ['<b>第 '+no+' 題</b>　'+q,'答：<b>'+ans+'</b><br><span class="ex">'+ex+'</span>'];}
+var KEY='🔑 ',STEP='📐 ',WARN='⚠️ ';
+
+var DECKS={A:{name:'反應式',SL:[]},B:{name:'平衡係數',SL:[]},C:{name:'常見現象',SL:[]},D:{name:'作業・隨堂演練 1',SL:[]}};
+function add(d,o){DECKS[d].SL.push(o);}
+var A=function(o){add('A',o);},B=function(o){add('B',o);},C=function(o){add('C',o);},D=function(o){add('D',o);};
+
+var LEGEND='<b>頁面上的標記：</b><ul><li>📖 <b>出處</b>：這一頁的內容在補習班講義的哪一頁</li><li>✍️ <b>對照講義</b>：講義上的原文，【 】是空格的答案</li><li>'+AI+'：<b>講義上沒有</b>，是額外幫你理解的比喻、複習或推理</li><li>'+RE+'：題型來自講義，內容換過，不是原題</li><li>👂 <b>上課聽這裡</b>：預習時的提醒。老師實際怎麼上，以課堂為準</li><li>📝 <b>作業解答</b>：最後一個分頁是「隨堂演練 1」17 題詳解，先自己寫，再按「看答案」</li><li>❓ <b>有問題</b>：看不懂的頁按標題旁的「❓ 這頁有問題」，看不懂的題目按右上角的「❓」</li></ul>';
+
+/* ---------- A：化學反應的表示 ---------- */
+A({t:'1-1 認識化學反應：先看懂，再去上課',tag:'今天的目標',
+ text:'這份預習講義分成四個分頁（上面可以切換）：<ol><li><b>反應式</b>：化學反應怎麼用符號寫下來</li><li><b>平衡係數</b>：左右兩邊的原子數目怎麼配到一樣多</li><li><b>常見現象</b>：變色、沉澱、冒氣泡，各有哪些代表的反應</li><li><b>作業</b>：講義「隨堂演練 1」17 題詳解</li></ol>最重要的一句話：<b>化學反應只是原子重新排列組合</b>，原子不會多也不會少。<br><br>'+LEGEND,
+ note:'平衡係數是這一節的重點，後面的化學計算都會用到，聽不懂要當場問。'});
+
+A({t:'先複習：原子、分子、化學式',src:'講義 p.5～11 沒有（複習用的'+AI+'）',
+ fig:molFig(),
+ text:DEF('原子、分子、化學式','<b>原子</b>：組成物質的最小粒子（像積木）。<br><b>分子</b>：幾個原子黏在一起的一組。<br><b>化學式</b>：用元素符號表示物質，右下角的<b>小數字</b>＝這個分子裡有幾個那種原子。')+tbl(['寫法','意思'],[[F('H2O'),'1 個水分子：2 個 H、1 個 O'],[F('CO2'),'1 個二氧化碳分子：1 個 C、2 個 O'],[F('2H2O'),'<b>2 個</b>水分子：4 個 H、2 個 O']]),
+ qs:[[AI+F('H2SO4')+'（硫酸）一個分子裡總共有幾個原子？','H 2 個、S 1 個、O 4 個，共 <b>7</b> 個。'],[AI+F('3CO2')+' 裡有幾個氧原子？','每個 '+F('CO2')+' 有 2 個 O，3 個分子就有 3 × 2 ＝ <b>6</b> 個。']]});
+
+A({t:'什麼是化學反應',tag:'重點',src:'講義 p.5（A. 化學反應的表示）',
+ fig:rearrangeFig(),
+ text:'<b>化學反應</b>（化學變化）：物質變成<b>新的物質</b>。<br><ul><li>反應前的物質叫<b>反應物</b></li><li>反應後生出來的叫<b>生成物</b></li></ul>圖：'+F('H2')+' 和 '+F('O2')+' 反應生成水。原子本身沒有變，只是<b>換了組合方式</b>。',
+ qs:[mc(AI+'下列何者是<b>化學變化</b>？',['冰塊融化成水','鐵釘生鏽','食鹽溶在水裡','玻璃打破'],1,['融化只是固態變液態，還是水。','','鹽只是分散在水裡，沒有變成新物質。','碎掉的還是玻璃。'],'鐵生鏽後變成鐵鏽，是和鐵不同的新物質。')]});
+
+A({t:'道耳吞原子說：反應前後什麼不變',tag:'超重要',src:'講義 p.5（A. 1）',
+ text:'反應前後：'+tbl(['不會改變','會改變'],[['原子的<b>種類</b>','原子的<b>排列組合</b>'],['原子的<b>數目</b>','組成的<b>分子</b>（變成新物質）'],['原子的<b>質量</b>、性質','物質的性質']])+'因為原子一個都沒少、也沒多，所以反應前後<b>總質量相同</b>，這叫<b>質量守恆</b>。',
+ sheet:'講義 p.5：1. 道耳吞原子說：化學反應前後，原子的種類、數目、質量、性質均不會改變，只是原子「重新排列組合」形成新的物質 → 反應前後質量守恆。',
+ qs:[mc(AI+'化學反應前後，下列哪一項<b>一定不會</b>改變？',['分子的種類','原子的種類和數目','物質的顏色','分子的總個數'],1,['反應後會生出新分子。','','顏色常常會改變（例如黑色變紅色）。','例如 2 個 H₂ ＋ 1 個 O₂ 共 3 個分子，變成 2 個 H₂O，個數變少了。'],'原子只是重新組合，種類和數目都不變。')]});
+
+A({t:'反應式長什麼樣子',tag:'重點',src:'講義 p.5（A. 2）',
+ fig:eqFig(),
+ text:DEF('反應式（化學反應式、化學方程式）','把反應物和生成物的<b>化學式</b>，用符號和數字寫成像數學式子的<b>橫式</b>，表示發生了什麼反應、數量關係是什麼。')+'中間的「→」表示「反應後生成」，讀作「生成」。<br>寫在箭頭上方或下方的是<b>反應條件</b>（加熱、壓力、催化劑）。',
+ sheet:'講義 p.5：2. 反應式：將化學反應中反應物及產物的化學式，以簡單的符號及數字寫成一個類似數學方程式的橫式，表示出化學反應的事實及數量上的關係。'});
+
+A({t:'寫反應式的規則',tag:'步驟',src:'講義 p.5（A. 3(1)～(3)）',
+ text:'<ol><li><b>反應物寫在左邊</b>，<b>生成物寫在右邊</b>，中間用「→」連接</li><li>反應物或生成物不只一種時，中間用「<b>＋</b>」連接</li><li>狀態和反應條件用符號或文字表示（下一頁）</li></ol>例：'+eq(F('H2O2 → O2 + H2O'))+'這一行還沒寫完，因為左右原子數不相等（後面會解決）。',
+ sheet:'講義 p.5：3. 反應式的作法及步驟 (1) 反應物在左邊，生成物在右邊，中間以「→」連接。(2) 反應物或生成物不只一種，中間以「＋」連接。(3) 反應過程中反應物或生成物的狀態及反應條件可用符號或文字表示。',
+ qs:[mc(AI+'「氫氣和氧氣反應生成水」，反應物是什麼？',['水','氫氣和氧氣','只有氫氣','只有氧氣'],1,['水是生出來的東西，是生成物。','','氧氣也有參加反應。','氫氣也有參加反應。'],'反應<b>前</b>的物質是反應物，「和」後面跟著「生成」的就是反應物。')]});
+
+A({t:'反應式裡的符號',tag:'要背',src:'講義 p.5（A. 3(3)①②③）',
+ text:tbl(['符號','意思'],[['↑','產生<b>氣體</b>'],['↓','產生<b>沉澱</b>（沉到底下的固體）'],['(s)','固態'],['(l)','液態'],['(g)','氣態'],['(aq)','<b>水溶液</b>（溶在水裡）'],['△','<b>加熱</b>'],['MnO<sub>2</sub> 寫在箭頭上','二氧化錳當<b>催化劑</b>']])+AI+'<b>催化劑</b>：讓反應變快，但自己的量和性質不變，所以不寫在反應物或生成物裡，寫在箭頭上下。',
+ sheet:'講義 p.5：① 狀態：「↑」表示「氣體」，「↓」表示「沉澱」。② (s) 固態；(l) 液態；(g) 氣態；(aq) 水溶液。③ 反應條件：寫在「→」上方或下方，如「△」表示「加熱」或標明催化劑的種類。',
+ qs:[['(aq) 和 (l) 哪裡不一樣？',AI+'(l) 是純物質本身是液體（例如水）；(aq) 是某種東西<b>溶在水裡</b>（例如食鹽水），是混合物。'],['寫出 MnO<sub>2</sub> 幫忙時的雙氧水分解式。',F('2H2O2 → 2H2O + O2↑')+'，箭頭上寫 '+F('MnO2')+'。']]});
+
+A({t:'反應式一定要平衡',tag:'超重要',src:'講義 p.5（A. 3(4)）',
+ fig:h2o2Fig(),
+ text:'反應前後<b>每一種原子的數目都必須相等</b>，這叫<b>平衡</b>。<br>沒平衡的 '+F('H2O2 → O2 + H2O')+'：左邊 O 有 2 個，右邊 O 卻有 3 個 ✘<br>在化學式<b>前面</b>加數字（<b>係數</b>）：'+eq(F('2H2O2 → 2H2O + O2↑'))+'現在左右都是 H 4 個、O 4 個 ✔',
+ sheet:'講義 p.5：(4) 反應前後各類原子的數目必相等，反應式必須加以平衡。'});
+
+A({t:'反應式在說什麼：分子個數比',src:'講義 p.5（A. 4～5）',
+ text:eq(F('2H2O2 → 2H2O + O2'))+'這行的意思是：<b>2 個</b> '+F('H2O2')+' 分解時，會產生 <b>2 個</b> '+F('H2O')+' 和 <b>1 個</b> '+F('O2')+'。<br><br>係數沒寫就是 <b>1</b>。<br><br>⚠️ 反應式要根據<b>實驗事實</b>寫，不能自己猜生成物是什麼。',
+ sheet:'講義 p.5：4. 化學方程式代表的意義：2 個 H₂O₂ 分解時，會產生 2 個 H₂O 與 1 個 O₂。5. 注意事項：反應式一定要根據實驗事實，不可任意猜測。',
+ qs:[[RE+'10 個 '+F('H2O2')+' 完全分解，會產生幾個 '+F('O2')+'、幾個水分子？','比例是 2：2：1。10 個 '+F('H2O2')+' 是 2 的 5 倍，所以生成 <b>10 個水分子</b>、<b>5 個</b> '+F('O2')+'。']]});
+
+A({t:'化學反應的四種類型',tag:'要背',src:'講義 p.5（A. 6）',
+ text:tbl(['類型','模式','講義實例','白話（'+AI+'）'],[['化合','A ＋ B → X',F('2Mg + O2 → 2MgO'),'很多合成一個'],['分解','X → A ＋ B',F('2H2O2 → 2H2O + O2'),'一個拆成很多'],['置換（取代）','AB ＋ C → AC ＋ B',F('Mg + 2HCl → MgCl2 + H2'),'單獨的元素搶走夥伴'],['複分解','AB ＋ CD → AD ＋ CB',F('HCl + NaOH → NaCl + H2O'),'兩對交換夥伴']]),
+ sheet:'講義 p.5：6. 化學反應的類型：化合、分解、置換（取代）、複分解。'});
+
+A({t:'認類型：看左右各有幾樣',tag:'練習',src:'講義 p.5（A. 6），題目換過',
+ text:AI+'快速判斷法：<ul><li>右邊只剩<b>一樣</b> → 化合</li><li>左邊只有<b>一樣</b> → 分解</li><li>左右各兩樣，其中一邊有<b>單獨的元素</b> → 置換</li><li>左右都是<b>兩個化合物</b> → 複分解</li></ul>',
+ qs:[mc(RE+F('C + O2 → CO2')+' 屬於哪一類？',['化合','分解','置換','複分解'],0,['','分解是一樣拆成多樣，這裡剛好相反。','置換要有一個元素換掉化合物裡的另一個元素。','左邊不是兩個化合物。'],'兩樣合成一樣 → 化合。'),
+  mc(RE+F('Zn + 2HCl → ZnCl2 + H2')+' 屬於哪一類？',['化合','分解','置換','複分解'],2,['右邊有兩樣，不是只合成一樣。','左邊有兩樣，不是一樣拆開。','','左邊的 Zn 是單獨的元素，不是兩個化合物交換。'],'Zn 把 HCl 裡的 H 換出來 → 置換。'),
+  mc(RE+F('NaOH + HNO3 → NaNO3 + H2O')+' 屬於哪一類？',['化合','分解','置換','複分解'],3,['右邊有兩樣。','左邊有兩樣。','左右都沒有單獨的元素。',''],'兩個化合物互相交換夥伴 → 複分解。')]});
+
+A({t:'小結：反應式你應該帶走的',tag:'完成',src:'整理講義 p.5',
+ text:'<ul><li>化學反應：反應物的原子<b>重新排列</b>，生成新物質</li><li>原子的種類、數目、質量、性質都<b>不變</b>，所以<b>質量守恆</b></li><li>反應式：反應物寫左邊、生成物寫右邊，左右原子數目要<b>相等</b></li><li>↑ 是氣體、↓ 是沉澱、△ 是加熱、(aq) 是水溶液</li><li>四種類型：化合、分解、置換、複分解</li></ul>下一個分頁：怎麼平衡係數。'});
+
+/* ---------- B：平衡係數 ---------- */
+B({t:'均衡係數：三個一定要會的空格',tag:'超重要',src:'講義 p.6（B. 1）',
+ text:DEF('係數','寫在化學式<b>前面</b>的數字，代表有<b>幾個</b>這種分子。化學式裡右下角的小數字叫<b>下標</b>，代表<b>一個分子裡</b>有幾個原子。')+'<ul><li>化學反應要符合<b>質量守恆</b>定律</li><li>係數是為了讓左右<b>相同種類的原子數目</b>相等</li><li>係數代表<b>分子</b>之間的個數關係</li><li>係數是 1 的時候可以不寫</li></ul>',
+ sheet:'講義 p.6 B.1：(1) 化學反應需符合【質量守恆】定律 (2) 使左右相同種類的【原子數目】相等 → 為 1 時可省略 (3) 係數代表【分子】間的關係。',
+ note:'這三格是必考的填空，上課抄寫時注意用字（講義上寫「原子數」）。'});
+
+B({t:'先學會數原子：係數 × 下標',src:'講義沒有這一頁（'+AI+'，平衡前必備）',
+ text:'某種原子的總數 ＝ <b>係數 × 下標</b>。遇到<b>括號</b>，括號裡的每個原子都要再乘括號外的小數字。'+tbl(['寫法','原子數'],[[F('2H2O'),'H：2×2＝4、O：2×1＝2'],[F('3CO2'),'C：3、O：3×2＝6'],[F('Ca(OH)2'),'Ca 1、O 2、H 2'],[F('3Cu(NO3)2'),'Cu 3、N：3×2＝6、O：3×2×3＝18']]),
+ qs:[[AI+F('2Na2CO3')+' 裡有幾個 Na、C、O？','Na：2×2＝<b>4</b>、C：2×1＝<b>2</b>、O：2×3＝<b>6</b>。'],[AI+F('4Fe2O3')+' 裡有幾個 O？','4×3＝<b>12</b> 個。']]});
+
+B({t:'平衡的四個步驟',tag:'要背',src:'講義 p.6（B. 2）',
+ text:'<ol><li>寫出反應式，把<b>最複雜</b>的化合物係數先定為 <b>1</b></li><li>先平衡<b>左右各只出現一次</b>、數目又不相等的元素</li><li>再平衡其他原子（通常 O 和 H 放最後）</li><li>係數全部化成<b>最簡整數比</b>（有分數就全部乘同一個數）</li></ol>'+AI+'⚠️ <b>只能改係數，不能改下標</b>。改下標等於換了一種物質。',
+ sheet:'講義 p.6 B.2：(1) 寫出反應式，將最複雜的化合物係數定為「1」。(2) 先平衡反應式兩邊各僅出現一次且數目不相等的元素。(3) 再平衡其他原子。(4) 將所有係數化成最簡整數比。',
+ qs:[mc(AI+'要平衡 '+F('H2 + O2 → H2O')+'，可不可以把 '+F('H2O')+' 改成 '+F('H2O2')+'？',['可以，O 就平衡了','不可以，改下標就變成另一種物質','可以，只要 H 也平衡','看心情'],1,['H₂O₂ 是雙氧水，不是水。','','改下標本身就不被允許。','平衡有固定規則。'],'只能在化學式前面加係數：'+F('2H2 + O2 → 2H2O')+'。')]});
+
+B({t:'例 (1)：水的電解',tag:'跟著做',src:'講義 p.6（B. 3(1)）',
+ text:eq('__ '+F('H2O')+' → __ '+F('H2')+' ＋ __ '+F('O2↑'))+'最複雜的是 '+F('H2O')+'，先定它是 <b>1</b>。',
+ qs:[['① '+F('H2')+' 前面要填多少？（看 H）','左邊 H 有 2 個，'+F('H2')+' 一個就有 2 個，所以填 <b>1</b>。'],['② '+F('O2')+' 前面要填多少？（看 O）','左邊 O 有 1 個，'+F('O2')+' 一個有 2 個，只要半個，填 <b>½</b>。'],['③ 有分數怎麼辦？','整個式子<b>全部 × 2</b>：'+eq(F('2H2O → 2H2 + O2↑'))+'檢查：左 H 4、O 2；右 H 4、O 2 ✔']]});
+
+B({t:'例 (2)：乙醇的燃燒',tag:'跟著做',src:'講義 p.6（B. 3(2)）',
+ text:eq('__ '+F('C2H5OH')+' ＋ __ '+F('O2')+' → __ '+F('CO2')+' ＋ __ '+F('H2O'))+'最複雜的是 '+F('C2H5OH')+'，定為 <b>1</b>。'+AI+'它有 C 2 個、H 5＋1＝6 個、O 1 個。',
+ qs:[['① '+F('CO2')+' 的係數？（C 只在左右各出現一次）','C 要 2 個 → <b>2</b>'+F('CO2')+'。'],['② '+F('H2O')+' 的係數？（H 只在左右各出現一次）','H 要 6 個，每個水 2 個 → <b>3</b>'+F('H2O')+'。'],['③ '+F('O2')+' 的係數？（O 最後算）','右邊 O：2×2＋3×1＝7 個。左邊乙醇已經有 1 個，還差 6 個 → <b>3</b>'+F('O2')+'。'+eq(F('C2H5OH + 3O2 → 2CO2 + 3H2O'))]]});
+
+B({t:'例 (3)：一氧化碳還原氧化鐵',tag:'跟著做',src:'講義 p.6（B. 3(3)）',
+ text:eq('__ CO ＋ __ '+F('Fe2O3')+' → __ Fe ＋ __ '+F('CO2'))+'最複雜的是 '+F('Fe2O3')+'，定為 <b>1</b>。',
+ qs:[['① Fe 的係數？','Fe₂O₃ 有 2 個 Fe → <b>2</b>Fe。'],['② CO 和 CO₂ 的係數有什麼關係？','C 在左右各出現一次，所以 CO 和 '+F('CO2')+' 的係數一定<b>一樣</b>，先當成 x。'],['③ 用 O 解出 x','左邊 O：x（來自 CO）＋3（來自 '+F('Fe2O3')+'）；右邊 O：2x。<br>x＋3＝2x → x＝<b>3</b>'+eq(F('3CO + Fe2O3 → 2Fe + 3CO2'))]]});
+
+B({t:'例 (4)：鐵的燃燒（鋼絲絨氧化）',tag:'跟著做',src:'講義 p.6（B. 3(4)）',
+ text:eq('__ Fe ＋ __ '+F('O2')+' → __ '+F('Fe2O3'))+'最複雜的是 '+F('Fe2O3')+'，定為 <b>1</b>。',
+ qs:[['① Fe 的係數？','右邊 Fe 有 2 個 → <b>2</b>Fe。'],['② '+F('O2')+' 的係數？','右邊 O 有 3 個，'+F('O2')+' 一次給 2 個 → <b>'+fr(3,2)+'</b>'+F('O2')+'。'],['③ 全部乘 2','2×2＝4、'+fr(3,2)+'×2＝3、1×2＝2：'+eq(F('4Fe + 3O2 → 2Fe2O3'))]]});
+
+B({t:'例 (5)：碳還原氧化鐵',tag:'跟著做',src:'講義 p.6（B. 3(5)）',
+ text:eq('__ C ＋ __ '+F('Fe2O3')+' → __ Fe ＋ __ '+F('CO2↑'))+'最複雜的是 '+F('Fe2O3')+'，定為 <b>1</b>。',
+ qs:[['① Fe 的係數？','<b>2</b>Fe。'],['② '+F('CO2')+' 的係數？（看 O）','左邊 O 只在 '+F('Fe2O3')+' 裡，有 3 個；每個 '+F('CO2')+' 要 2 個 → <b>'+fr(3,2)+'</b>'+F('CO2')+'。'],['③ C 的係數？再化成整數','C 要和 '+F('CO2')+' 一樣多 → '+fr(3,2)+' C。全部乘 2：'+eq(F('3C + 2Fe2O3 → 4Fe + 3CO2↑'))]]});
+
+B({t:'例 (6)：銅和濃硫酸加熱',tag:'挑戰',src:'講義 p.6（B. 3(6)）',
+ text:eq('__ Cu ＋ __ '+F('H2SO4')+' → __ '+F('CuSO4')+' ＋ __ '+F('SO2')+' ＋ __ '+F('H2O'))+'這題 S 在右邊出現<b>兩次</b>，不能只靠觀察，用<b>代號</b>來解：'+F('H2SO4')+' 定為 1，'+F('CuSO4')+' 設 y、'+F('SO2')+' 設 z。',
+ qs:[['① H 告訴你 '+F('H2O')+' 的係數是多少？','左邊 H 2 個 → 右邊 '+F('H2O')+' 是 <b>1</b> 個。'],['② 列出 S 和 O 的式子','S：1＝y＋z<br>O：4＝4y＋2z＋1（'+F('CuSO4')+' 4 個、'+F('SO2')+' 2 個、'+F('H2O')+' 1 個）'],['③ 解出 y、z','由 S：z＝1−y，代入 O：4＝4y＋2(1−y)＋1 → 4＝2y＋3 → y＝<b>½</b>，z＝<b>½</b>。'],['④ Cu 和最後答案','Cu 左右一樣，所以 Cu＝y＝½。全部乘 2：'+eq(F('Cu + 2H2SO4 → CuSO4 + SO2 + 2H2O'))]]});
+
+B({t:'燃燒通式：'+F('CmHn')+' 的係數',tag:'重點',src:'講義 p.7（精選範例 1 的想法），字母版',
+ text:eq(F('CmHn')+' ＋ a'+F('O2')+' → b'+F('CO2')+' ＋ c'+F('H2O'))+'m、n 是下標（分子裡的原子數），a、b、c 是係數。一種元素一種元素看：<ul><li>C：<b>b ＝ m</b></li><li>H：n ＝ 2c → <b>c ＝ '+fr('n',2)+'</b></li><li>O：2a ＝ 2b＋c → <b>a ＝ b＋'+fr('c',2)+' ＝ m＋'+fr('n',4)+'</b></li></ul>',
+ qs:[mc(RE+F('C5H12')+' 完全燃燒：'+F('C5H12')+' ＋ a'+F('O2')+' → b'+F('CO2')+' ＋ c'+F('H2O')+'，a＋b＋c 是多少？',['17','19','25','27'],1,['a 算成 6 了。O 要算 2b＋c＝16，所以 a＝8。','','c 不是 12，是 12÷2＝6。','16 是右邊 O 原子的總數。a 是 '+F('O2')+' 分子的個數，要再除以 2。'],'b＝5、c＝12÷2＝6、a＝5＋12÷4＝8，所以 8＋5＋6＝<b>19</b>。')]});
+
+B({t:'分子圖配係數',tag:'重點',src:'講義 p.8（精選範例 2，換過數字）',
+ fig:ex2Fig(),
+ text:'甲、乙、丙是三種分子。黑球是一種原子、白球是另一種。甲分子和乙分子反應生成丙分子。<br>方法：<b>先把分子寫成代號</b>。黑球當 A、白球當 B：<br>甲＝'+F('A2')+'，乙＝'+F('B2')+'，丙＝'+F('AB3')+'。',
+ qs:[['① 反應式怎麼寫、怎麼平衡？',eq(F('A2 + 3B2 → 2AB3'))+'檢查：左 A 2、B 6；右 A 2、B 6 ✔'],
+  mc(RE+'要生成 <b>20</b> 個丙分子，需要甲、乙各多少個？',['甲 20、乙 20','甲 10、乙 30','甲 30、乙 10','甲 10、乙 10'],1,['沒有照係數比 1：3：2 算。','','把甲和乙的係數顛倒了。','乙的係數是 3，要是甲的 3 倍。'],'比例 甲：乙：丙＝1：3：2。丙 20 → 倍數 10 → 甲 10、乙 30。')]});
+
+B({t:'用生成物反推化學式',tag:'重點',src:'講義 p.8（精選範例 3、類題 1，換過）',
+ text:'反應前後原子種類一樣多，所以<b>生成物裡有的元素，反應物裡一定要有</b>（氧、氫、氯可能由另一個反應物提供）。',
+ qs:[mc(RE+'某化合物和鹽酸（HCl）反應，產生 '+F('CaCl2')+'、水和二氧化碳。這個化合物可能是什麼？',[F('CaCO3'),F('Ca(OH)2'),F('Na2CO3'),F('CaSO4')],0,['','沒有碳，生不出 '+F('CO2')+'。','沒有鈣，生不出 '+F('CaCl2')+'。','沒有碳，生不出 '+F('CO2')+'。'],'生成物有 Ca、C、O，反應物必須給這三種：'+F('CaCO3')+'。'),
+  [RE+'已平衡：'+F('X2Y4')+' ＋ 2Z → '+F('Z2Y2')+' ＋ 2甲，甲的化學式是什麼？','一個元素一個元素比：<br>X：左 2 個，甲有 2 個分子 → 每個甲有 <b>1</b> 個 X<br>Y：左 4 個，右邊 '+F('Z2Y2')+' 用掉 2 個，剩 2 個 → 每個甲 <b>1</b> 個 Y<br>Z：左 2 個，'+F('Z2Y2')+' 用掉 2 個 → 甲沒有 Z<br>答：<b>XY</b>']]});
+
+B({t:'互動：平衡練習台',tag:'動手玩',src:'講義 p.6 的平衡步驟（'+AI+'）',
+ text:'選一個反應，按 <b>＋</b>、<b>−</b> 改係數，直到每種原子左右一樣多。<div style="margin:8px 0"><select id="blS" style="font-size:1.05rem;padding:6px;max-width:100%"></select></div><div id="blC" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center"></div><div id="blT"></div><div id="blM" class="q" style="text-align:center"></div>',
+ init:function(){
+  var sel=document.getElementById('blS');if(!sel)return;
+  var R=[
+   ['氫氣燃燒',[['H2',{H:2}],['O2',{O:2}]],[['H2O',{H:2,O:1}]]],
+   ['製造氨',[['N2',{N:2}],['H2',{H:2}]],[['NH3',{N:1,H:3}]]],
+   ['甲烷燃燒',[['CH4',{C:1,H:4}],['O2',{O:2}]],[['CO2',{C:1,O:2}],['H2O',{H:2,O:1}]]],
+   ['鈉和氧',[['Na',{Na:1}],['O2',{O:2}]],[['Na2O',{Na:2,O:1}]]],
+   ['鋁和氧',[['Al',{Al:1}],['O2',{O:2}]],[['Al2O3',{Al:2,O:3}]]],
+   ['丙烷燃燒',[['C3H8',{C:3,H:8}],['O2',{O:2}]],[['CO2',{C:1,O:2}],['H2O',{H:2,O:1}]]]];
+  var k=[];
+  sel.innerHTML=R.map(function(r,i){return '<option value="'+i+'">'+r[0]+'</option>';}).join('');
+  function gcd(a,b){return b?gcd(b,a%b):a;}
+  function draw(){
+   var r=R[+sel.value],all=r[1].concat(r[2]),nL=r[1].length,c=document.getElementById('blC'),t=document.getElementById('blT'),m=document.getElementById('blM');
+   c.innerHTML=all.map(function(s,i){
+     var sep=i===nL?'<b style="font-size:1.4rem">→</b>':(i>0?'<b style="font-size:1.4rem">＋</b>':'');
+     return sep+'<span style="display:inline-flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:10px;padding:3px 6px"><button type="button" data-i="'+i+'" data-d="-1" style="font-size:1.3rem;min-width:36px">−</button><b style="min-width:1.2em;text-align:center">'+k[i]+'</b><button type="button" data-i="'+i+'" data-d="1" style="font-size:1.3rem;min-width:36px">＋</button> <span>'+F(s[0])+'</span></span>';
+   }).join('');
+   var els=[];all.forEach(function(s){Object.keys(s[1]).forEach(function(e){if(els.indexOf(e)<0)els.push(e);});});
+   var ok=true,rows=els.map(function(e){
+     var L=0,Rg=0;all.forEach(function(s,i){var n=(s[1][e]||0)*k[i];if(i<nL)L+=n;else Rg+=n;});
+     if(L!==Rg)ok=false;
+     return [e,L,Rg,L===Rg?'✔':'✘'];
+   });
+   t.innerHTML=tbl(['原子','左邊','右邊',''],rows);
+   var g=k.reduce(gcd);
+   m.innerHTML=!ok?'還沒平衡，看看哪一列打 ✘。':(g>1?'平衡了，但係數還可以<b>約分</b>（全部除以 '+g+'）。':'🎉 平衡了，而且是最簡整數比！');
+  }
+  function reset(){var r=R[+sel.value];k=r[1].concat(r[2]).map(function(){return 1;});draw();}
+  sel.onchange=reset;
+  document.getElementById('blC').onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+b.getAttribute('data-i');k[i]=Math.max(1,Math.min(20,k[i]+(+b.getAttribute('data-d'))));draw();};
+  reset();
+ },
+ note:'這頁是練手感用的。考試要照四個步驟寫，不是亂試。'});
+
+B({t:'小結：平衡係數',tag:'完成',src:'整理講義 p.6～8',
+ text:'<ul><li>係數 × 下標＝原子總數；括號裡的每個原子也要乘</li><li>最複雜的化合物先定 1 → 先平衡只出現一次的元素 → 其他原子 → 化成最簡整數比</li><li>只能改<b>係數</b>，不能改<b>下標</b></li><li>燃燒：'+F('CmHn')+' 的 O₂ 係數＝m＋n/4</li><li>分子圖先寫成代號再平衡；反推化學式就一個元素一個元素數</li></ul>下一個分頁：化學反應的常見現象。'});
+
+/* ---------- C：常見現象 ---------- */
+C({t:'化學反應常見的現象',tag:'重點',src:'講義 p.7（C. 1）',
+ text:'化學反應常見的現象有：<b>發光、變色、吸熱、放熱、產生沉澱、產生氣體</b>。'+DEF('沉澱','兩種水溶液混合後，生出<b>不溶於水的固體</b>沉下來，寫反應式時在它後面畫 ↓。')+AI+'⚠️ 只看到這些現象<b>不一定</b>是化學反應。例如水沸騰也冒氣泡，但水沒有變成別的物質。',
+ sheet:'講義 p.7：1. 化學反應常見的現象有發光、變色、吸熱、放熱、產生沉澱及產生氣體等…',
+ qs:[mc(AI+'哪一個現象<b>不是</b>化學反應？',['紙燒起來','雙氧水加二氧化錳冒泡','水煮沸冒泡','鐵釘生鏽變色'],2,['燃燒生成新物質。','雙氧水分解成水和氧氣。','','鐵變成鐵鏽。'],'水沸騰是液體變氣體（物理變化），物質沒有改變。')]});
+
+C({t:'顏色改變：氧化銅和碳加熱',tag:'重點',src:'講義 p.7（C，顏色改變）',
+ text:'<b>黑色</b>的氧化銅和碳粉一起加熱，會產生<b>紅色</b>的金屬銅。<br>文字式：氧化銅＋碳 △→ 銅＋二氧化碳'+eq(F('2CuO + C')+' △→ '+F('2Cu + CO2↑'))+AI+'氧化銅黑色、銅紅色，所以看顏色就知道反應發生了。',
+ sheet:'講義 p.7：顏色改變：氧化銅和碳粉一起加熱時，產生紅色的金屬銅。2CuO＋C △→ 2Cu＋CO₂↑',
+ qs:[['檢查一下：左右的 Cu、O、C 各幾個？','左邊 Cu 2、O 2、C 1；右邊 Cu 2、O 2（來自 '+F('CO2')+'）、C 1 ✔']]});
+
+C({t:'產生沉澱 (1)：碳酸鈉＋氯化鈣',tag:'要背',src:'講義 p.7（C，產生沉澱 (1)）',
+ fig:precipFig(),
+ text:'碳酸鈉和氯化鈣混合，產生<b>白色</b>的<b>碳酸鈣</b>沉澱。<br>碳酸鈉＋氯化鈣 → 氯化鈉＋碳酸鈣↓'+eq(F('Na2CO3 + CaCl2 → 2NaCl + CaCO3↓'))+'這是<b>複分解</b>反應。',
+ sheet:'講義 p.7：(1) 碳酸鈉與氯化鈣混合，產生【白】色的碳酸鈣沉澱。Na₂CO₃＋CaCl₂ → 2NaCl＋CaCO₃↓',
+ qs:[['沉澱是哪一個物質？什麼顏色？','碳酸鈣 '+F('CaCO3')+'，<b>白色</b>。'+F('NaCl')+' 溶在水裡，看不到。']]});
+
+C({t:'產生沉澱 (2)：二氧化碳遇石灰水',tag:'超重要',src:'講義 p.7（C，產生沉澱 (2)）',
+ text:'二氧化碳＋氫氧化鈣 → 水＋碳酸鈣↓'+eq(F('CO2 + Ca(OH)2 → H2O + CaCO3↓'))+AI+'<b>石灰水</b>就是氫氧化鈣的水溶液。把 '+F('CO2')+' 通進<b>澄清</b>石灰水，會變成<b>白色混濁</b>（生成碳酸鈣沉澱）。這是檢驗 '+F('CO2')+' 的方法。',
+ sheet:'講義 p.7：(2) 二氧化碳遇石灰水，產生白色的碳酸鈣沉澱。（講義原文印成「色白」）CO₂＋Ca(OH)₂ → H₂O＋CaCO₃↓',
+ qs:[mc(RE+'某氣體通入澄清石灰水後變混濁，這個氣體最可能是？',['氧氣','氫氣','二氧化碳','氮氣'],2,['氧氣不會讓石灰水變混濁。','氫氣不會讓石灰水變混濁。','','氮氣不會讓石灰水變混濁。'],'生成白色的 '+F('CaCO3')+' 沉澱 → 氣體是 '+F('CO2')+'。')]});
+
+C({t:'產生氣體 (1)：雙氧水＋二氧化錳',tag:'要背',src:'講義 p.7（C，產生氣體 (1)）',
+ text:'雙氧水（過氧化氫）加入二氧化錳，會<b>加速</b>分解，產生<b>氧氣</b>。<br>過氧化氫 →（二氧化錳）水＋氧↑'+eq(F('2H2O2 → 2H2O + O2↑'))+'二氧化錳是<b>催化劑</b>，寫在箭頭上，不寫在左邊。',
+ sheet:'講義 p.7：(1) 雙氧水加入二氧化錳，會加速分解產生【O₂】。2H₂O₂ → 2H₂O＋O₂↑',
+ qs:[[AI+'沒有加二氧化錳，雙氧水還會分解嗎？','會，只是很慢。催化劑是讓它<b>變快</b>，不是讓它本來不能發生的反應發生。']]});
+
+C({t:'產生氣體 (2)：加熱小蘇打',tag:'超重要',src:'講義 p.7（C，產生氣體 (2)）',
+ text:'小蘇打＝<b>碳酸氫鈉</b>。加熱它會產生 <b>'+F('CO2')+'</b>，通進澄清石灰水，產生白色碳酸鈣沉澱。<br>碳酸氫鈉 △→ 二氧化碳↑＋水＋碳酸鈉'+eq(F('2NaHCO3')+' △→ '+F('CO2↑ + H2O + Na2CO3'))+'這是<b>分解</b>反應。',
+ sheet:'講義 p.7：(2) 加熱碳酸氫鈉產生【CO₂】，和澄清石灰水反應產生白色碳酸鈣沉澱。2NaHCO₃ △→ CO₂↑＋H₂O＋Na₂CO₃',
+ qs:[['數一數左右的 Na、H、C、O。','左：Na 2、H 2、C 2、O 6。<br>右：Na 2（'+F('Na2CO3')+'）、H 2（水）、C 1＋1＝2、O 2＋1＋3＝6 ✔']]});
+
+C({t:'加熱小蘇打的裝置和注意事項',tag:'超重要',src:'講義 p.7（虛線框與附圖）',
+ fig:sodaFig(),
+ text:'<ol><li><b>試管口要向下</b>：反應會生成水，水滴如果往下流回正在加熱的熱試管底部，試管可能<b>破裂</b></li><li>實驗結束時，<b>先把橡皮管移出水面，再熄火</b>：不然試管冷卻後壓力變小，石灰水會<b>倒吸</b>進熱試管</li></ol>',
+ sheet:'講義 p.7：碳酸氫鈉（小蘇打）加熱時，試管口須向下，以免產生之水滴向下回流至加熱中的試管，而導致破裂。實驗後，應先將橡皮管移出水面，再關閉火源，以免石灰水倒吸入試管中。',
+ qs:[mc(RE+'加熱完畢，正確的收拾順序是？',['先熄火，再把橡皮管拿出水面','先把橡皮管拿出水面，再熄火','熄火後讓它自然冷卻就好','把試管口朝上再熄火'],1,['石灰水會被倒吸進熱試管，試管可能破裂。','','冷卻時一樣會倒吸。','試管口朝上，水會流到熱的管底。'],'先移管、後熄火。'),
+  mc(RE+'試管口為什麼要稍微朝下？',['讓氣體跑得比較快','避免生成的水回流到熱的管底，使試管破裂','方便加入石灰水','讓小蘇打掉出來'],1,['氣體往哪裡跑和管口方向關係不大。','','石灰水在另一支試管。','小蘇打要留在管底加熱。'],'熱玻璃碰到冷水滴，容易裂開。')]});
+
+C({t:'小結：一定要背的反應式',tag:'完成',src:'整理講義 p.7',
+ text:tbl(['現象','反應式','重點'],[['黑變紅',F('2CuO + C')+' △→ '+F('2Cu + CO2↑'),'氧化銅＋碳'],['白色沉澱',F('Na2CO3 + CaCl2 → 2NaCl + CaCO3↓'),'碳酸鈣'],['石灰水混濁',F('CO2 + Ca(OH)2 → H2O + CaCO3↓'),'檢驗 CO₂'],['冒氧氣',F('2H2O2 → 2H2O + O2↑'),'MnO₂ 催化'],['冒 CO₂',F('2NaHCO3')+' △→ '+F('CO2↑ + H2O + Na2CO3'),'加熱小蘇打']])+'接下來是隨堂演練 1 的詳解。'});
+
+/* ---------- D：作業・隨堂演練 1（講義 p.9～11） ---------- */
+function O4(a,b,c,d){return '<br>(A) '+a+'　(B) '+b+'　(C) '+c+'　(D) '+d;}
+function OL(a,b,c,d){return '<br>(A) '+a+'<br>(B) '+b+'<br>(C) '+c+'<br>(D) '+d;}
+
+D({t:'演練 1：哈伯法製氨',tag:'作業解答',src:'講義 p.9（隨堂演練 1 第 1 題）',
+ fig:q1Fig(),
+ text:'哈伯法製氨的反應式：'+eq(F('3H2 + N2 → 2NH3'))+'下列哪一個圖可以用來說明這個反應式？先自己選，再看答案。（白球＝H，黑球＝N）',
+ qs:[HW(1,'選圖形 (A)(B)(C)(D)','A',KEY+'反應式的係數＝分子個數；下標＝一個分子裡的原子數。<br>'+STEP+'左邊要 3 個 '+F('H2')+'（三對白球）＋1 個 '+F('N2')+'（一對黑球）；右邊要 2 個 '+F('NH3')+'（每個是 1 黑配 3 白）。只有 (A) 全對。<br>'+WARN+'(B) 是單獨原子，不是分子；(C)(D) 白球數目不夠。')]});
+
+D({t:'演練 2～3：燃燒係數',tag:'作業解答',src:'講義 p.9（第 2、3 題）',
+ qs:[HW(2,'燃燒反應 '+F('2C2H6')+' ＋ X'+F('O2')+' → Y'+F('CO2')+' ＋ Z'+F('H2O')+'，則：'+OL('X＝3、Y＝8、Z＝10','X＝7、Y＝4、Z＝6','X＝5、Y＝2、Z＝8','X＝9、Y＝4、Z＝6'),'B',STEP+'C：左 2×2＝4 → Y＝4<br>H：左 2×6＝12 → 每個水 2 個 H → Z＝6<br>O：右 4×2＋6×1＝14 → X＝14÷2＝<b>7</b>'),
+  HW(3,F('C3H8')+' ＋ x'+F('O2')+' → y'+F('CO2')+' ＋ z'+F('H2O')+'，則 y＋z−x＝？'+O4(5,4,3,2),'D',STEP+'C：y＝3<br>H：8＝2z → z＝4<br>O：2x＝3×2＋4＝10 → x＝5<br>y＋z−x＝3＋4−5＝<b>2</b>')]});
+
+D({t:'演練 4、6、7：平衡式',tag:'作業解答',src:'講義 p.9（第 4、6、7 題）',
+ qs:[HW(4,'氯化鈣和硫酸鈉反應：'+F('CaCl2 + Na2SO4 → CaSO4 + NaCl')+'（係數未平衡），平衡後係數總和是？'+O4(4,5,6,7),'B',STEP+'右邊 NaCl 要 2 個（左邊 Na 有 2 個、Cl 有 2 個）：<br>'+F('CaCl2 + Na2SO4 → CaSO4 + 2NaCl')+'<br>係數和 1＋1＋1＋2＝<b>5</b>。<br>'+WARN+'沒寫的係數是 1，要算進去。'),
+  HW(6,'甲＋HCl → NaCl＋'+F('H2O')+'＋'+F('CO2')+'（未平衡），甲可能是什麼？'+O4('NaOH',F('CaCO3'),F('Na2CO3'),F('Na2SO')),'C',KEY+'生成物有 Na、C、O，反應物一定要提供。<br>'+STEP+'NaOH 沒有 C；'+F('CaCO3')+' 沒有 Na（反而多了 Ca）；'+F('Na2CO3')+' 三種都有 ✔'),
+  HW(7,'下列哪個平衡式<b>寫法正確</b>？'+OL(F('2H2O2 + MnO2 → 2H2O + O2'),F('Mg + O2 → MgO2'),F('CaCO3 + HCl → CaCl2 + CO2 + H2O'),F('4Na + O2 → 2Na2O')),'D',STEP+'(A) ✘ 二氧化錳是催化劑，要寫在箭頭上，不是反應物<br>(B) ✘ 氧化鎂是 MgO：'+F('2Mg + O2 → 2MgO')+'<br>(C) ✘ 沒平衡：要 '+F('2HCl')+'<br>(D) ✔ 左 Na 4、O 2；右 Na 4、O 2')]});
+
+D({t:'演練 5：分子圖配反應式',tag:'作業解答',src:'講義 p.9（第 5 題）',
+ fig:q5Fig(),
+ text:'請選出最能表示附圖的化學反應式。（上排左邊兩盒是反應物之一，右邊一盒是另一種反應物；下排是生成物）',
+ qs:[HW(5,'下列何者最能表示附圖？'+OL(F('2CO + O2 → 2CO2'),F('2H2 + O2 → 2H2O'),F('2Mg + O2 → 2MgO'),F('2Cu + O2 → 2CuO')),'B',KEY+'先數分子，再看每個分子裡有幾種原子。<br>'+STEP+'反應物：4 個 ⊗⊗ 分子 ＋ 2 個 ○○ 分子；生成物：4 個「⊗○⊗」分子。<br>化簡成 2：1：2 → '+F('2H2 + O2 → 2H2O')+'。<br>'+WARN+'反應物兩種都是<b>同一種原子</b>的雙原子分子，(A) 的 CO 是兩種原子，不符合。')]});
+
+D({t:'演練 8：加熱小蘇打的氣球',tag:'作業解答',src:'講義 p.9（第 8 題）',
+ text:'試管裡裝小蘇打，管口套一個氣球，下面用酒精燈加熱，<b>氣球不斷膨脹</b>。',
+ qs:[HW(8,'根據觀察可以推論？'+OL('氣球受酒精燈烘烤後體積變大','小蘇打分解出的氣體使氣球膨脹','試管被加熱後內部氣體壓力變小','氣球內部氣體壓力變小，所以體積膨脹'),'B',KEY+'加熱小蘇打 → 分解出 '+F('CO2')+'。<br>'+STEP+'(A) 只靠受熱膨脹不會一直脹；(C) 壓力是變<b>大</b>才把氣球撐開；(D) 壓力變小氣球會縮。')]});
+
+D({t:'演練 9：甲分子是什麼',tag:'作業解答',src:'講義 p.10（第 9 題）',
+ fig:q9Fig(),
+ text:'如圖，<b>2 分子</b>的甲分解產生 <b>2 分子</b>的乙與 <b>1 分子</b>的丙，甲、乙、丙是不同的純物質。求甲的分子式。（深色球＝A，淺色球＝B）',
+ qs:[HW(9,'甲的分子式是？'+O4('AB',F('A2B'),F('A2B2'),F('A4B4')),'C',KEY+'先把分子寫成代號。<br>'+STEP+'乙＝'+F('A2B')+'（2 個深色＋1 個淺色）、丙＝'+F('B2')+'。<br>2 甲 → 2 '+F('A2B')+' ＋ '+F('B2')+'<br>右邊 A 共 4、B 共 2＋2＝4，分給 2 個甲 → 每個甲 A 2、B 2 → <b>'+F('A2B2')+'</b>')]});
+
+D({t:'演練 10～11：原子不變',tag:'作業解答',src:'講義 p.10（第 10、11 題）',
+ qs:[HW(10,'一批混合物在空氣中燃燒後產生二氧化碳、二氧化硫、碳酸鈉與水蒸氣，混合物中<b>至少</b>含哪些元素？'+OL('硫、碳、氫、氧','硫、碳、氧','鈉、氧、硫、碳','鈉、氫、硫、碳'),'D',KEY+'生成物的元素一定來自反應物，但<b>氧可以由空氣提供</b>。<br>'+STEP+'生成物有 C、O、S、Na、H。扣掉可能來自空氣的 O，混合物至少有 <b>鈉、氫、硫、碳</b>。'),
+  HW(11,'（甲）原子種類（乙）原子質量（丙）原子排列方式（丁）原子總數（戊）分子個數（己）分子性質。化學變化時，有幾項<b>可能</b>改變？'+O4(1,2,3,4),'C',KEY+'原子本身不變，改變的是組合方式。<br>'+STEP+'不變：甲、乙、丁。可能改變：<b>丙、戊、己</b> → 3 項。')]});
+
+D({t:'演練 12～13：原子守恆',tag:'作業解答',src:'講義 p.10（第 12、13 題）',
+ qs:[HW(12,'碳酸鈣＋鹽酸 → 氯化鈣＋水＋二氧化碳。若反應物有 45 個鈣原子，生成物有幾個鈣原子？'+O4(15,30,45,60),'C',KEY+'反應前後原子數目不變。<br>'+STEP+'反應前 45 個鈣，反應後仍是 <b>45</b> 個，不用管係數。'),
+  HW(13,'已平衡：'+F('XY2')+' ＋ 2Z → 2甲 ＋ X。依道耳吞原子說，甲是？'+O4('YZ',F('YZ2'),F('Y2Z'),F('Y2Z2')),'A',STEP+'Y：左 2 個，分給 2 個甲 → 每個甲 1 個 Y<br>Z：左 2 個，分給 2 個甲 → 每個甲 1 個 Z<br>X：左 1 個，已被右邊的 X 用掉 → 甲沒有 X<br>甲＝<b>YZ</b>')]});
+
+D({t:'演練 14：雙氧水的氧原子',tag:'作業解答',src:'講義 p.10（第 14 題）',
+ fig:q14Fig(),
+ text:'如圖為雙氧水分解出氧氣及水的分子模型（黑球＝氧，白球＝氫）。若參與反應的雙氧水中共有 <b>40 個氧原子</b>，完全反應後，<b>水分子中</b>的氧原子有多少個？',
+ qs:[HW(14,'水分子中的氧原子有幾個？'+O4('1 個','2 個','20 個','40 個'),'C',KEY+'先看模型的比例：'+F('2H2O2 → O2 + 2H2O')+'。<br>'+STEP+'40 個 O ÷ 2 ＝ 20 個 '+F('H2O2')+' 分子。<br>20 個 '+F('H2O2')+' → 20 個水 ＋ 10 個 '+F('O2')+'。<br>每個水有 1 個 O → 水中有 <b>20</b> 個 O。<br>'+WARN+'另外 20 個 O 跑到 '+F('O2')+' 裡了。')]});
+
+D({t:'演練 15：火柴頭（105 會考）',tag:'作業解答',src:'講義 p.10（第 15 題，105 會考）',
+ text:'火柴頭的氯酸鉀和硫反應燃燒：'+eq('w'+F('KClO3')+' ＋ xS → yKCl ＋ z'+F('SO2'))+'（w、x、y、z 是係數）',
+ qs:[HW(15,'若 y＋z＝5，哪兩個物質的係數都是 3？'+OL('氯酸鉀和氯化鉀','氯酸鉀和二氧化硫','硫和氯化鉀','硫和二氧化硫'),'D',STEP+'K：w＝y<br>S：x＝z<br>O：3w＝2z → 3y＝2z<br>配合 y＋z＝5 → y＝2、z＝3 → w＝2、x＝3<br>'+F('2KClO3 + 3S → 2KCl + 3SO2')+'<br>係數是 3 的：<b>硫和二氧化硫</b>。')]});
+
+D({t:'演練 16：銅和硝酸（107 會考）',tag:'作業解答',src:'講義 p.11（第 16 題，107 會考）',
+ text:'老師提到：銅與稀硝酸反應產生無色的一氧化氮；與濃硝酸反應產生紅棕色的二氧化氮。紙條右端破了，每個反應式只缺<b>一種</b>生成物：<br>甲：'+F('Cu + 4HNO3 → Cu(NO3)2 + 2H2O + ')+'（　）<br>乙：'+F('3Cu + 8HNO3 → 3Cu(NO3)2 + 4H2O + ')+'（　）',
+ qs:[HW(16,'下列何者正確？'+OL('甲反應式應補上 '+F('2NO2'),'甲反應式應補上 4NO','乙反應式應補上 '+F('5NO2'),'乙反應式應補上 6NO'),'A',KEY+'缺的部分＝左邊原子數 − 右邊已有的原子數。<br>'+STEP+'甲：左 N 4、O 12；右 '+F('Cu(NO3)2')+' 有 N 2、O 6，'+F('2H2O')+' 有 O 2。缺 N 2、O 4 → <b>'+F('2NO2')+'</b><br>乙：左 N 8、O 24；右 '+F('3Cu(NO3)2')+' 有 N 6、O 18，'+F('4H2O')+' 有 O 4。缺 N 2、O 2 → <b>2NO</b><br>所以 (A) 對。'+WARN+'(B) 甲缺的是 NO₂ 不是 NO。')]});
+
+D({t:'演練 17：哪個反應式寫錯（109 會考補考）',tag:'作業解答',src:'講義 p.11（第 17 題）',
+ qs:[HW(17,'下列化學反應式何者是<b>錯誤</b>的？'+OL('Al ＋ Cu → Au ＋ Cl','NaOH ＋ HCl → NaCl ＋ '+F('H2O'),'Zn ＋ Cu²⁺ → Zn²⁺ ＋ Cu',F('CaCl2 + Na2CO3 → CaCO3 + 2NaCl')),'A',KEY+'化學反應<b>不能把一種元素變成另一種元素</b>。<br>'+STEP+'(A) 左邊是鋁和銅，右邊卻變成金（Au）和氯（Cl），原子種類改變了 ✘。其他三個左右原子數目都相同。<br>'+AI+'(C) 的 ²⁺ 是「離子」（帶電的原子），八下後面會學；左右的電荷也要相同。')]});
+
+/* ===== 播放 ===== */
+var deck='A',cur=0,QM={};
+function pageMarked(d,n){var p=d+n;for(var k in QM)if(k===p||k.indexOf(p+':')===0)return true;return false;}
+function el(i){return document.getElementById(i);}
+var h='';
+Object.keys(DECKS).forEach(function(k){
+  DECKS[k].SL.forEach(function(s,i){
+    h+='<section class="slide" id="s'+k+i+'"><span class="tag'+(s.tag&&/^(📌|💡)/.test(s.tag)?' sup':'')+'">'+(s.tag||('步驟 '+(i+1)))+'</span><h1>'+s.t+'</h1><button class="mk" data-k="'+k+i+'">❓ 這頁有問題</button>'+(s.src?'<div class="src">📖 出處：'+s.src+'</div>':'');
+    /* 橫放平板：有圖的頁圖在左、文字在右；沒圖但有文字＋想一想：文字在左、想一想在右（見 CSS .sbody.two） */
+    var tq=!s.fig&&s.qs&&s.text;
+    h+='<div class="sbody'+(s.fig?' two':(tq?' two tq':''))+'">';
+    if(s.fig)h+='<div class="sfig">'+s.fig+'</div>';
+    else if(tq)h+='<div class="sfig"><div class="txt">'+s.text+'</div>'+(s.sheet?'<div class="sheet">✍️ <b>對照講義</b>：'+s.sheet+'</div>':'')+'</div>';
+    h+='<div class="stxt">';
+    if(s.text&&!tq)h+='<div class="txt">'+s.text+'</div>';
+    if(s.sheet&&!tq)h+='<div class="sheet">✍️ <b>對照講義</b>：'+s.sheet+'</div>';
+    if(s.qs){h+='<div class="qs'+(s.qs.length>2&&!s.fig&&!tq?' qgrid':'')+'">';s.qs.forEach(function(q,qi){h+='<div class="q" id="q'+k+i+'_'+qi+'"><button class="mk mq" data-k="'+k+i+':'+qi+'">❓</button><div class="p">'+(q[2]?'觀念釐清：':'想一想：')+q[0]+'</div>'+(q[2]?'<div class="mc">'+q[2].o.map(function(o,oi){return '<button class="mo" data-i="'+oi+'"><b>'+'ABCDE'.charAt(oi)+'.</b> '+o+'</button>';}).join('')+'</div><div class="mcf" aria-live="polite"></div><details><summary>直接看正解</summary><div class="a">✅ 答：'+'ABCDE'.charAt(q[2].a)+'. '+q[2].o[q[2].a]+'<br><span class="ex">'+q[1]+'</span></div></details>':'<details><summary>看答案</summary><div class="a">'+q[1]+'</div></details>')+'</div>';});h+='</div>';}
+    if(s.note)h+='<div class="note"><details><summary>👂 上課聽這裡</summary>'+s.note+'</details></div>';
+    h+='</div></div></section>';
+  });
+});
+el('slides').innerHTML=h;
+Object.keys(DECKS).forEach(function(k){DECKS[k].SL.forEach(function(s){if(s.init)s.init();});});
+if(Object.keys(DECKS).length<2)el('tabs').style.display='none';
+el('tabs').innerHTML=Object.keys(DECKS).map(function(k){return '<button data-d="'+k+'">'+DECKS[k].name+'</button>';}).join('');
+function curId(){return 's'+deck+cur;}
+function go(d,i){
+  deck=d;var SL=DECKS[d].SL;cur=Math.max(0,Math.min(SL.length-1,i));
+  Object.keys(DECKS).forEach(function(k){DECKS[k].SL.forEach(function(s,n){el('s'+k+n).classList.toggle('cur',k===d&&n===cur);});});
+  Array.prototype.forEach.call(el('tabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-d')===d);});
+  el('jump').innerHTML=SL.map(function(s,n){return '<option value="'+n+'">'+(pageMarked(d,n)?'❓ ':'')+(n+1)+'. '+s.t.replace(/<[^>]+>/g,'')+'</option>';}).join('');
+  el('jump').value=String(cur);
+  el('pb').style.width=((cur+1)/SL.length*100)+'%';
+  el('prev').disabled=cur===0;
+  el('next').textContent=cur===SL.length-1?'完成 ✓':'下一步 ▶';
+  try{history.replaceState(null,'','#'+d+(cur+1));}catch(e){}
+  window.scrollTo(0,0);
+  if(INK.cv[curId()])canvasFor(curId());
+}
+
+/* ===== 手寫層 =====
+   每一頁各自一張透明畫布，筆跡存成向量（換頁再回來還在，重新整理才會消失）。
+   「只有筆能寫」：觸控筆（或滑鼠）寫字，手指照常捲動、按「看答案」。 */
+var INK={on:false,color:'pu',erase:false,penOnly:true,strokes:{},cv:{}};
+try{var pp=localStorage.getItem('handout_ink_pen_only');if(pp!==null)INK.penOnly=(pp==='1');}catch(e){}
+/* 手寫顏色刻意避開圖形用的橘、綠、藍、磚紅、深灰 */
+var INKC={pu:['#7b1fa2','#ce93d8'],pk:['#e91e63','#f48fb1'],cy:['#0097a7','#4dd0e1']};
+function inkColor(c){var dk=false;try{dk=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.getAttribute('data-theme')!=='light';}catch(e){}return (INKC[c]||INKC.pu)[dk?1:0];}
+function canvasFor(id){
+  var sec=el(id),cv=INK.cv[id];
+  if(!cv){cv=document.createElement('canvas');cv.className='ink-cv';sec.appendChild(cv);INK.cv[id]=cv;}
+  if(!INK.strokes[id])INK.strokes[id]=[];
+  var w=sec.clientWidth,hh=sec.clientHeight,r=window.devicePixelRatio||1;
+  if(w&&hh&&(cv._w!==w||cv._h!==hh||cv._r!==r)){cv._w=w;cv._h=hh;cv._r=r;cv.width=Math.round(w*r);cv.height=Math.round(hh*r);cv.style.width=w+'px';cv.style.height=hh+'px';redraw(id);}
+  return cv;
+}
+function seg(ctx,s,a,b){ctx.strokeStyle=inkColor(s.c);ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+function redraw(id){
+  var cv=INK.cv[id];if(!cv||!cv._w)return;var ctx=cv.getContext('2d'),r=cv._r||1;
+  ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,cv._w,cv._h);
+  (INK.strokes[id]||[]).forEach(function(s){
+    if(s.p.length===1){seg(ctx,s,s.p[0],[s.p[0][0]+0.1,s.p[0][1]]);return;}
+    ctx.strokeStyle=inkColor(s.c);ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(s.p[0][0],s.p[0][1]);
+    for(var k=1;k<s.p.length;k++)ctx.lineTo(s.p[k][0],s.p[k][1]);ctx.stroke();
+  });
+}
+function eraseAt(x,y){
+  function near(p,q){var vx=q[0]-p[0],vy=q[1]-p[1],L=vx*vx+vy*vy,t=L?Math.max(0,Math.min(1,((x-p[0])*vx+(y-p[1])*vy)/L)):0,dx=p[0]+t*vx-x,dy=p[1]+t*vy-y;return dx*dx+dy*dy<196;}
+  var id=curId(),a=INK.strokes[id]||[],keep=a.filter(function(s){for(var k=0;k<s.p.length;k++)if(near(s.p[k],s.p[Math.min(k+1,s.p.length-1)]))return false;return true;});
+  if(keep.length!==a.length){INK.strokes[id]=keep;redraw(id);}
+}
+var drawing=null,finger=null;
+function pos(e){var rc=INK.cv[curId()].getBoundingClientRect();return [Math.round((e.clientX-rc.left)*10)/10,Math.round((e.clientY-rc.top)*10)/10];}
+el('slides').addEventListener('pointerdown',function(e){
+  if(!INK.on)return;
+  var penLike=(e.pointerType==='pen'||e.pointerType==='mouse');
+  if(!penLike&&INK.penOnly){finger={id:e.pointerId,y:e.clientY};return;}
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  e.preventDefault();var id=curId();canvasFor(id);
+  var p=pos(e),er=INK.erase||(e.buttons&32)===32;
+  drawing={id:e.pointerId,erase:er,sec:id};
+  try{el('slides').setPointerCapture(e.pointerId);}catch(_){}
+  if(er){eraseAt(p[0],p[1]);return;}
+  drawing.s={c:INK.color,w:e.pointerType==='pen'?3:4,p:[p]};INK.strokes[id].push(drawing.s);redraw(id);
+});
+el('slides').addEventListener('pointermove',function(e){
+  if(finger&&e.pointerId===finger.id){window.scrollBy(0,finger.y-e.clientY);finger.y=e.clientY;return;}
+  if(!drawing||e.pointerId!==drawing.id)return;
+  e.preventDefault();
+  var evs=(e.getCoalescedEvents&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e],ctx=INK.cv[drawing.sec].getContext('2d');
+  evs.forEach(function(ev){
+    var p=pos(ev);
+    if(drawing.erase){eraseAt(p[0],p[1]);return;}
+    var pts=drawing.s.p,last=pts[pts.length-1];
+    if(Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1])<1)return;
+    pts.push(p);seg(ctx,drawing.s,last,p);
+  });
+});
+function endInk(e){if(finger&&e.pointerId===finger.id)finger=null;if(drawing&&e.pointerId===drawing.id)drawing=null;}
+el('slides').addEventListener('pointerup',endInk);
+el('slides').addEventListener('pointercancel',endInk);
+function setInk(on){
+  INK.on=on;document.body.classList.toggle('ink',on);
+  el('inkBtn').classList.toggle('inkon',on);el('inkBtn').setAttribute('aria-pressed',on?'true':'false');
+  el('inkBtn').innerHTML=on?'✏️<span class="lb"> 手寫中</span>':'✏️<span class="lb"> 手寫</span>';
+  if(on)canvasFor(curId());
+}
+function markTool(){
+  el('inkbar').querySelectorAll('button[data-c]').forEach(function(b){b.classList.toggle('on',!INK.erase&&b.dataset.c===INK.color);});
+  el('inkErase').classList.toggle('on',INK.erase);
+}
+el('inkBtn').onclick=function(){setInk(!INK.on);if(INK.on)setQP(false);};
+el('inkbar').querySelectorAll('button[data-c]').forEach(function(b){b.onclick=function(){INK.color=b.dataset.c;INK.erase=false;markTool();};});
+el('inkErase').onclick=function(){INK.erase=!INK.erase;markTool();};
+el('inkUndo').onclick=function(){var id=curId(),a=INK.strokes[id];if(a&&a.length){a.pop();redraw(id);}};
+el('inkClear').onclick=function(){var id=curId(),a=INK.strokes[id];if(a&&a.length&&confirm('清除這一頁的手寫？')){INK.strokes[id]=[];redraw(id);}};
+el('inkSpace').onclick=function(){var sec=el(curId()),pb=parseInt(sec.style.paddingBottom||'18',10);sec.style.paddingBottom=(pb+320)+'px';canvasFor(curId());window.scrollBy(0,320);};
+el('inkPen').checked=INK.penOnly;
+el('inkPen').onchange=function(){INK.penOnly=el('inkPen').checked;try{localStorage.setItem('handout_ink_pen_only',INK.penOnly?'1':'0');}catch(e){}};
+window.addEventListener('resize',function(){if(INK.cv[curId()])canvasFor(curId());});
+el('slides').addEventListener('toggle',function(){if(INK.cv[curId()])canvasFor(curId());},true);
+
+/* ===== ❓ 標記有問題的頁、題 =====
+   點頁面上的「❓ 這頁有問題」或想一想右上角的「❓」標記；下方「❓ 問題」列出全部，點了直接跳過去。
+   存在這台裝置的瀏覽器（localStorage），重新整理還在。 */
+var QKEY='handout_marks_'+document.title;
+try{QM=JSON.parse(localStorage.getItem(QKEY)||'{}')||{};}catch(e){QM={};}
+function saveQM(){try{localStorage.setItem(QKEY,JSON.stringify(QM));}catch(e){}}
+function plain(x){return String(x).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();}
+function cut(x,n){return x.length>n?x.slice(0,n)+'…':x;}
+function mkParse(k){return k.match(/^([A-Z])(\d+)(?::(\d+))?$/);}
+function paintMarks(){
+  el('slides').querySelectorAll('.mk').forEach(function(b){var on=!!QM[b.dataset.k];b.classList.toggle('on',on);if(!b.classList.contains('mq'))b.textContent=on?'❗ 已標記有問題':'❓ 這頁有問題';b.setAttribute('aria-pressed',on?'true':'false');});
+  var n=Object.keys(QM).length;el('qpBtn').innerHTML='❓<span class="lb"> 問題</span>'+(n?'（'+n+'）':'');
+  var SL=DECKS[deck].SL;Array.prototype.forEach.call(el('jump').options,function(o,i){o.textContent=(pageMarked(deck,i)?'❓ ':'')+(i+1)+'. '+plain(SL[i].t);});
+  var multi=Object.keys(DECKS).length>1,keys=Object.keys(QM).filter(mkParse).sort(function(a,b){var pa=mkParse(a),pb=mkParse(b);if(pa[1]!==pb[1])return pa[1]<pb[1]?-1:1;return (+pa[2]-pb[2])||((pa[3]===undefined?-1:+pa[3])-(pb[3]===undefined?-1:+pb[3]));});
+  var out='',lastPage='';
+  keys.forEach(function(k){
+    var m=mkParse(k);if(!DECKS[m[1]])return;var s=DECKS[m[1]].SL[+m[2]];if(!s)return;
+    var head=(multi?DECKS[m[1]].name.split('｜')[0]+'　':'')+'第 '+(+m[2]+1)+' 頁　'+cut(plain(s.t),22);
+    if(m[3]===undefined){out+='<a data-go="'+k+'">📄 '+head+'</a>';lastPage=m[1]+m[2];}
+    else{var q=s.qs&&s.qs[+m[3]];if(!q)return;if(lastPage!==m[1]+m[2])out+='<a data-go="'+m[1]+m[2]+'">📄 '+head+'</a>';lastPage=m[1]+m[2];out+='<a class="sub" data-go="'+k+'">└ 想一想：'+cut(plain(q[0]),30)+'</a>';}
+  });
+  el('qpList').innerHTML=out||'<div class="empty">還沒有標記。看不懂的頁按標題旁的「❓ 這頁有問題」，看不懂的題目按想一想右上角的「❓」。</div>';
+}
+function setQP(on){document.body.classList.toggle('qp',on);el('qpBtn').classList.toggle('qon',on);if(on&&INK.on)setInk(false);}
+el('slides').addEventListener('click',function(e){var b=e.target.closest('.mk');if(!b)return;e.preventDefault();var k=b.dataset.k;if(QM[k])delete QM[k];else QM[k]=1;saveQM();paintMarks();});
+/* 選擇題：點選項 → 立刻顯示對錯；答錯的題自動標 ❓ */
+el('slides').addEventListener('click',function(e){
+  var b=e.target.closest('.mo');if(!b)return;
+  var box=b.closest('.q'),m=box.id.match(/^q([A-Z])(\d+)_(\d+)$/);if(!m)return;
+  var q=DECKS[m[1]].SL[+m[2]].qs[+m[3]],i=+b.dataset.i,mc=q[2],ok=(i===mc.a),f=box.querySelector('.mcf');
+  Array.prototype.forEach.call(box.querySelectorAll('.mo'),function(x){x.classList.remove('ok','no');});
+  b.classList.add(ok?'ok':'no');
+  if(ok){f.className='mcf good';f.innerHTML='✅ 答對了！'+q[1];}
+  else{f.className='mcf bad';f.innerHTML='❌ '+mc.w[i]+'<br><span class="try">再選選看，或按下面「直接看正解」。</span>';var k=m[1]+m[2]+':'+m[3];if(!QM[k]){QM[k]=1;saveQM();paintMarks();}}
+});
+el('qpBtn').onclick=function(){setQP(!document.body.classList.contains('qp'));};
+el('qpClose').onclick=function(){setQP(false);};
+el('qpClear').onclick=function(){if(Object.keys(QM).length&&confirm('清除全部的「有問題」標記？')){QM={};saveQM();paintMarks();}};
+el('qpList').onclick=function(e){var a=e.target.closest('a[data-go]');if(!a)return;var m=mkParse(a.dataset.go);go(m[1],+m[2]);setQP(false);
+  if(m[3]!==undefined){var q=el('q'+m[1]+m[2]+'_'+m[3]);if(q){q.scrollIntoView({block:'center'});q.classList.add('flash');setTimeout(function(){q.classList.remove('flash');},1600);}}};
+
+el('tabs').onclick=function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-d'),0);};
+el('prev').onclick=function(){go(deck,cur-1);};
+el('next').onclick=function(){if(cur<DECKS[deck].SL.length-1)go(deck,cur+1);};
+el('jump').onchange=function(){go(deck,Number(el('jump').value));};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(deck,cur+1);else if(e.key==='ArrowLeft')go(deck,cur-1);});
+var m=(location.hash||'').match(/^#([AB])(\d+)$/);
+go(m?m[1]:'A',m?parseInt(m[2],10)-1:0);
+paintMarks();
+})();
+</script>
+</body>
+</html>
