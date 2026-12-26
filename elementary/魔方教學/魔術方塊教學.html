@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>魔術方塊八步還原</title>
+<meta name="claude:search" content="魔術方塊（Rubik's cube）入門層先法教學，繁體中文。先用箭頭圖認識每個轉動記號的順時針與逆時針，再分八個步驟還原。每一步都有可播放的方塊示範，箭頭標出下一步要轉的方向，並用文字說明手怎麼動，方便拿著實體方塊跟著轉。最後有自由練習區可以打亂與還原。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: 單欄閱讀，每一步「說明 + 互動方塊」左右並排，手機改上下堆疊 */
+:root {
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+  --bg: #f3f4f1;
+  --panel: #ffffff;
+  --fg: #1d2022;
+  --muted: #5d6468;
+  --line: #d9dcd6;
+  --accent: #1f5fbf;
+  --accent-soft: #e2ebf8;
+  --plastic: #17181b;
+  --s-W: #f7f7f2; --s-Y: #ffd21f; --s-G: #12a150; --s-B: #1e5bd6; --s-O: #ff7a1a; --s-R: #d6262b; --s-X: #8c9196;
+  --f-display: "Noto Serif TC", "Songti TC", serif;
+  --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131518; --panel: #1c1f23; --fg: #e8eae6; --muted: #a0a7ab; --line: #30353a;
+    --accent: #7fb0ff; --accent-soft: #1f2d44; --plastic: #050506; --s-X: #4a4f55; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131518; --panel: #1c1f23; --fg: #e8eae6; --muted: #a0a7ab; --line: #30353a;
+  --accent: #7fb0ff; --accent-soft: #1f2d44; --plastic: #050506; --s-X: #4a4f55; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.75; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.3; margin: 0; }
+p { margin: 0; }
+header.hero { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; padding-block: 48px 32px; }
+header.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; }
+header.hero .lede { color: var(--muted); margin-top: 12px; max-width: 34em; }
+header.hero .hero-cube { width: 150px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-size: .9rem; color: var(--muted); }
+.facts b { color: var(--fg); font-family: var(--f-mono); }
+
+nav.steps { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); overflow-x: auto; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav.steps ol { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; white-space: nowrap; }
+nav.steps a { display: inline-flex; gap: 6px; align-items: center; padding: 4px 12px; border-radius: 999px; color: var(--fg); text-decoration: none; font-size: .88rem; border: 1px solid var(--line); background: var(--panel); }
+nav.steps a:hover, nav.steps a:focus-visible { border-color: var(--accent); outline: none; }
+nav.steps a span { font-family: var(--f-mono); color: var(--accent); font-weight: 700; }
+
+section.step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 32px; padding-block: 48px; border-bottom: 1px solid var(--line); scroll-margin-top: 60px; }
+section.step.full { grid-template-columns: minmax(0, 1fr); }
+.text { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.text h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.goal { color: var(--muted); }
+.text ul, .text ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.tip { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; font-size: .94rem; }
+.tip b { color: var(--accent); }
+.alg { display: inline-flex; flex-wrap: wrap; gap: 4px; font-family: var(--f-mono); font-weight: 700; }
+.alg span { padding: 1px 7px; border-radius: 5px; background: var(--panel); border: 1px solid var(--line); }
+.alg-block { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.alg-block small { color: var(--muted); }
+.mnemonic { font-size: .9rem; color: var(--muted); }
+
+/* demo widget */
+.demo { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; align-self: start; position: sticky; top: 72px; min-width: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button { font: inherit; font-size: .85rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.views { display: flex; gap: 12px; align-items: flex-end; justify-content: center; flex-wrap: wrap; }
+.views figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.views figcaption { font-size: .75rem; color: var(--muted); }
+.views svg { display: block; }
+svg .st { transition: fill .22s ease; stroke: var(--plastic); stroke-width: .06; }
+svg .body { fill: var(--plastic); }
+.moves { display: flex; flex-wrap: wrap; gap: 4px; font-family: var(--f-mono); font-weight: 700; justify-content: center; }
+.moves button { font: inherit; font-size: .9rem; min-width: 2.4em; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.moves button.done { color: var(--fg); }
+.moves button.cur { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+.moves button.start { font-family: var(--f-body); font-weight: 500; font-size: .8rem; }
+.ctrl { display: flex; gap: 8px; justify-content: center; }
+.ctrl button, .pad button, .tool button { font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.ctrl button.primary, .tool button.primary { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.caption { font-size: .85rem; color: var(--muted); text-align: center; min-height: 1.5em; }
+
+/* notation */
+.notation { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.note-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.note-card b { font-family: var(--f-mono); font-size: 1.2rem; }
+.note-card span { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+.colors { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: .9rem; }
+.colors i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid var(--plastic); }
+
+/* playground */
+.play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.play .views { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; font-family: var(--f-mono); }
+.pad button { font-family: var(--f-mono); font-weight: 700; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.pad button:hover { border-color: var(--accent); }
+.pad svg { --plastic: #b4bac1; width: 100%; max-width: 76px; height: auto; }
+.pad .arrow .halo { stroke-width: .5; }
+.pad .arrow .ink { stroke: #1f5fbf; fill: #1f5fbf; }
+.pad .arrow path.ink { stroke-width: .3; }
+.pad small { font-family: var(--f-body); font-weight: 500; font-size: .8rem; color: var(--muted); }
+@media (max-width: 480px) { .pad { grid-template-columns: repeat(4, 1fr); } }
+.tool { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.scramble { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); margin-top: 10px; word-break: break-word; }
+footer { padding-top: 32px; color: var(--muted); font-size: .88rem; }
+
+@media (max-width: 780px) {
+  header.hero { grid-template-columns: 1fr; }
+  header.hero .hero-cube { display: none; }
+  section.step, .play { grid-template-columns: minmax(0, 1fr); }
+  .demo { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { svg .st { transition: none; } html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
+/* 轉動箭頭：深色線加白色外框，壓在任何貼紙顏色上都看得清楚 */
+.arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.arrow .halo { stroke: #fff; fill: #fff; }
+.arrow .ink { stroke: #111; fill: #111; }
+.arrow path { fill: none !important; }
+.demo .now { text-align: center; min-height: 3.4em; line-height: 1.6; }
+.ctrl { flex-wrap: wrap; }
+.ctrl button { white-space: nowrap; }
+@media (max-width: 480px) { .ctrl { gap: 6px; } .ctrl button { font-size: .82rem; padding: 8px; } }
+.demo .now b { font-family: var(--f-mono); font-size: 1.15rem; margin-right: 8px; color: var(--accent); }
+.demo .now small { display: block; color: var(--muted); font-size: .85rem; }
+.note-card { font: inherit; color: inherit; cursor: pointer; }
+.note-card:hover { border-color: var(--accent); }
+.note-card .do { color: var(--fg); font-weight: 700; font-size: .98rem; }
+.note-card .flip { color: var(--accent); }
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 28px; }
+.how h3 { font-size: 1.05rem; margin-bottom: 4px; }
+</style>
+</head>
+<body><nav class="jhs-nav" style="font-family:-apple-system,'Segoe UI','Microsoft JhengHei',sans-serif;font-size:0.85rem;padding:8px 14px;background:#eef1f6;border-bottom:1px solid #d7dde6;color:#2c3e50"> <a href="../../index.html" style="color:#3d5a80;text-decoration:none">🏠 回首頁</a>&nbsp;›&nbsp;<a href="../index.html" style="color:#3d5a80;text-decoration:none">🎒 國小</a>&nbsp;›&nbsp;<a href="index.html" style="color:#3d5a80;text-decoration:none">🧩 魔方教學</a>&nbsp;›&nbsp;三階 八步還原&nbsp;›&nbsp;|&nbsp;›&nbsp;<a href="四階魔術方塊教學.html" style="color:#3d5a80;text-decoration:none">四階教學 →</a></nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>魔術方塊八步還原</h1>
+      <p class="lede">一層一層來的入門解法。全部只要 7 組公式。每一步都附可以播放的方塊，箭頭會指出下一步往哪裡轉，拿著實體方塊跟著轉就好。</p>
+      <div class="facts">
+        <span>公式數量 <b>7</b> 組</span>
+        <span>熟練後時間 <b>1–2</b> 分鐘</span>
+        <span>拿法 <b>白色朝下、黃色朝上</b></span>
+      </div>
+    </div>
+    <svg class="hero-cube" id="heroCube" viewBox="-2.9 -3.2 5.8 6.4" aria-hidden="true"></svg>
+  </header>
+
+  <nav class="steps" aria-label="步驟">
+    <ol>
+      <li><a href="#notation"><span>0</span>認識記號</a></li>
+      <li><a href="#daisy"><span>1</span>小白花</a></li>
+      <li><a href="#cross"><span>2</span>白十字</a></li>
+      <li><a href="#corners"><span>3</span>第一層</a></li>
+      <li><a href="#middle"><span>4</span>第二層</a></li>
+      <li><a href="#ycross"><span>5</span>黃十字</a></li>
+      <li><a href="#yface"><span>6</span>頂面全黃</a></li>
+      <li><a href="#ycorners"><span>7</span>頂層角塊</a></li>
+      <li><a href="#yedges"><span>8</span>頂層邊塊</a></li>
+      <li><a href="#play"><span>✦</span>自由練習</a></li>
+    </ol>
+  </nav>
+
+  <section class="step full" id="notation">
+    <div class="text">
+      <div class="eyebrow">先備知識</div>
+      <h2>認識方塊與轉動記號</h2>
+      <p>方塊由三種零件組成：<b>中心塊</b>（每面正中間，永遠不會移動，它的顏色就代表這一面的顏色）、<b>邊塊</b>（兩種顏色，共 12 個）、<b>角塊</b>（三種顏色，共 8 個）。還原的過程其實就是把邊塊和角塊送回它們該在的位置。</p>
+      <div class="colors">
+        <span><i style="background:var(--s-Y)"></i>上 U：黃</span>
+        <span><i style="background:var(--s-W)"></i>下 D：白</span>
+        <span><i style="background:var(--s-G)"></i>前 F：綠</span>
+        <span><i style="background:var(--s-O)"></i>右 R：橘</span>
+        <span><i style="background:var(--s-B)"></i>後 B：藍</span>
+        <span><i style="background:var(--s-R)"></i>左 L：紅</span>
+      </div>
+      <h3>順時針怎麼看</h3>
+      <p>把要轉的那一面當成時鐘，<b>正對著它看</b>，時針走的方向就是順時針。左面、後面、底面平常看不到正面，所以從你的角度看會像反過來，這時直接照箭頭轉就好。</p>
+      <div class="how">
+        <div><h3>單一字母，例如 R</h3><p>那一面順時針轉 90°。</p></div>
+        <div><h3>加一撇，例如 R'</h3><p>那一面逆時針轉 90°，箭頭剛好相反。</p></div>
+        <div><h3>加 2，例如 R2</h3><p>同方向轉兩下，共 180°。圖上是雙箭頭。</p></div>
+      </div>
+      <h3>拿起方塊跟著做</h3>
+      <ol>
+        <li>拿一顆已還原的方塊，<b>黃色朝上、綠色朝自己</b>。右邊應該是橘色。</li>
+        <li>看圖上的箭頭，把有箭頭的那一層往箭頭方向推 90°。</li>
+        <li>點一下圖，看轉完的樣子，和手上的方塊對顏色。對完就轉回來，再試下一個。</li>
+      </ol>
+      <p>手上沒有還原的方塊也沒關係，方向照樣可以練，只是顏色對不起來。</p>
+      <div class="notation" id="notationGrid"></div>
+      <p class="tip"><b>用右手確認方向：</b>右手比讚，大拇指<b>朝方塊中心</b>指進你要轉的那一面，其他四指彎的方向就是順時針。</p>
+    </div>
+  </section>
+
+  <section class="step" id="daisy">
+    <div class="text">
+      <div class="eyebrow">步驟 1 · 不用公式</div>
+      <h2>小白花</h2>
+      <p class="goal">目標：把 4 個「有白色的邊塊」移到黃色中心的四周，白色朝上，看起來像一朵花。</p>
+      <ul>
+        <li>黃色中心朝上拿著方塊。</li>
+        <li>找一個有白色的邊塊，轉動它所在的那一面，把它帶到頂面，白色朝上。</li>
+        <li>如果要放的位置已經有白色花瓣，先轉 <span class="alg"><span>U</span></span> 把空位移過去，再把新的花瓣轉上來，避免把舊的擠掉。</li>
+        <li>白色朝側面的邊塊：先把它轉到中間層，再用旁邊那一面一次轉上去。</li>
+      </ul>
+      <p class="tip"><b>小技巧：</b>這一步靠觀察，不用背。慢慢來，每轉一下都看一眼花瓣有沒有被轉走。</p>
+    </div>
+    <div class="demo" data-demo="daisy"></div>
+  </section>
+
+  <section class="step" id="cross">
+    <div class="text">
+      <div class="eyebrow">步驟 2 · 不用公式</div>
+      <h2>白十字</h2>
+      <p class="goal">目標：把小白花的花瓣一片一片翻到底面，變成白色十字，而且每個邊塊的側面顏色都對上側面中心。</p>
+      <ol>
+        <li>看某一片花瓣側面的顏色（例如綠色）。</li>
+        <li>轉 <span class="alg"><span>U</span></span>，讓這片花瓣停在綠色中心的正上方，側面顏色連成一直線。</li>
+        <li>把這一面轉 180°（例如在前面就做 <span class="alg"><span>F2</span></span>），花瓣就翻到底面了。</li>
+        <li>四片都做完，翻過來看底面就是白十字。</li>
+      </ol>
+      <p>右邊的示範把「不相關的零件」塗成灰色，方便只看白色邊塊。</p>
+    </div>
+    <div class="demo" data-demo="cross"></div>
+  </section>
+
+  <section class="step" id="corners">
+    <div class="text">
+      <div class="eyebrow">步驟 3 · 公式 1</div>
+      <h2>完成第一層（白色角塊）</h2>
+      <p class="goal">目標：把 4 個白色角塊放進底層，第一層整面白色，側面也都對齊。</p>
+      <div class="alg-block">
+        <div class="alg"><span>R</span><span>U</span><span>R'</span><span>U'</span></div>
+        <small>右手：上推、撥上面、下拉、撥回來。這組常被稱為「右手公式」。</small>
+      </div>
+      <ol>
+        <li>在頂層找一個白色角塊，看它另外兩個顏色（例如綠和橘）。</li>
+        <li>轉 <span class="alg"><span>U</span></span>，把它移到「綠、橘兩個中心之間」那個空位的正上方。</li>
+        <li>拿著方塊，讓這個角塊在<b>右前上</b>的位置。</li>
+        <li>重複 <span class="alg"><span>R</span><span>U</span><span>R'</span><span>U'</span></span>，直到它進到底層而且白色朝下。白色朝右要做 1 次、朝上 3 次、朝前 5 次。</li>
+      </ol>
+      <p class="tip"><b>角塊卡在底層錯的位置？</b>把它轉到右前下，做一次 <span class="alg"><span>R</span><span>U</span><span>R'</span><span>U'</span></span> 就會被帶到頂層，再照上面的方法放回去。</p>
+    </div>
+    <div class="demo" data-demo="corners"></div>
+  </section>
+
+  <section class="step" id="middle">
+    <div class="text">
+      <div class="eyebrow">步驟 4 · 公式 2、3</div>
+      <h2>第二層</h2>
+      <p class="goal">目標：把中間層的 4 個邊塊放好，前兩層就完成了。</p>
+      <ol>
+        <li>在頂層找一個<b>沒有黃色</b>的邊塊。</li>
+        <li>轉 <span class="alg"><span>U</span></span>，讓它的側面顏色對上同色中心，形成一個倒 T 字，把這一面轉到正前方。</li>
+        <li>看它朝上的顏色，要往右放還是往左放：</li>
+      </ol>
+      <div class="alg-block">
+        <small>往右放</small>
+        <div class="alg"><span>U</span><span>R</span><span>U'</span><span>R'</span><span>U'</span><span>F'</span><span>U</span><span>F</span></div>
+      </div>
+      <div class="alg-block">
+        <small>往左放（左右鏡像）</small>
+        <div class="alg"><span>U'</span><span>L'</span><span>U</span><span>L</span><span>U</span><span>F</span><span>U'</span><span>F'</span></div>
+      </div>
+      <p class="mnemonic">記法：先讓邊塊「躲開」，把角塊帶出來，再把它們在頂層配成一對送回去。</p>
+      <p class="tip"><b>邊塊卡在中間層但方向錯了？</b>把它放在右前，隨便用一個頂層邊塊做一次「往右放」，它就會被換到頂層。</p>
+    </div>
+    <div class="demo" data-demo="middle"></div>
+  </section>
+
+  <section class="step" id="ycross">
+    <div class="text">
+      <div class="eyebrow">步驟 5 · 公式 4</div>
+      <h2>頂面黃十字</h2>
+      <p class="goal">目標：只看頂面的黃色邊塊，做出黃色十字（角塊先不管）。</p>
+      <div class="alg-block">
+        <div class="alg"><span>F</span><span>R</span><span>U</span><span>R'</span><span>U'</span><span>F'</span></div>
+        <small>就是在右手公式的前後各加一個 F 和 F'。</small>
+      </div>
+      <p>頂面只會出現下面三種情況：</p>
+      <ul>
+        <li><b>只有中心一點</b>：做一次公式，會變成 L 形。</li>
+        <li><b>L 形</b>：轉 <span class="alg"><span>U</span></span> 讓 L 的兩隻腳指向<b>後方和左方</b>，做一次，變成一字形。</li>
+        <li><b>一字形</b>：轉成<b>橫的</b>（左右方向），做一次，完成十字。</li>
+      </ul>
+    </div>
+    <div class="demo" data-demo="ycross"></div>
+  </section>
+
+  <section class="step" id="yface">
+    <div class="text">
+      <div class="eyebrow">步驟 6 · 公式 5</div>
+      <h2>頂面全黃</h2>
+      <p class="goal">目標：把頂層 4 個角塊的黃色都轉到上面。</p>
+      <div class="alg-block">
+        <div class="alg"><span>R</span><span>U</span><span>R'</span><span>U</span><span>R</span><span>U2</span><span>R'</span></div>
+        <small>國外稱為 Sune（小魚公式）。</small>
+      </div>
+      <p>先數頂面有幾個角塊是黃色朝上，決定拿法，然後做公式。沒完成就重新判斷、再做一次，最多 3 次：</p>
+      <ul>
+        <li><b>1 個</b>（像一條小魚）：把黃色角塊轉到<b>左前</b>。</li>
+        <li><b>0 個</b>：轉到左前角塊的黃色<b>朝左</b>。</li>
+        <li><b>2 個</b>：轉到左前角塊的黃色<b>朝前</b>。</li>
+      </ul>
+      <p class="tip"><b>放心：</b>這一步做完，側面會亂掉，這是正常的。下兩步會把側面排回來，前兩層不會受影響。</p>
+    </div>
+    <div class="demo" data-demo="yface"></div>
+  </section>
+
+  <section class="step" id="ycorners">
+    <div class="text">
+      <div class="eyebrow">步驟 7 · 公式 6</div>
+      <h2>頂層角塊歸位</h2>
+      <p class="goal">目標：讓頂層 4 個角塊回到正確位置。</p>
+      <div class="alg-block">
+        <div class="alg"><span>R'</span><span>F</span><span>R'</span><span>B2</span><span>R</span><span>F'</span><span>R'</span><span>B2</span><span>R2</span></div>
+      </div>
+      <ol>
+        <li>看側面：找一面頂層的<b>兩個角是同一個顏色</b>（像一對車燈）。</li>
+        <li>有車燈：轉 <span class="alg"><span>U</span></span> 把車燈放到<b>後面</b>，做公式。</li>
+        <li>沒有車燈：從任何方向做一次，就會出現車燈，再照第 2 點做。</li>
+        <li>四面都是車燈之後，轉 <span class="alg"><span>U</span></span> 讓角塊對上側面中心的顏色。</li>
+      </ol>
+      <p class="tip"><b>看不懂 B2？</b>B 是後面。做 B2 時可以把方塊稍微往前傾，看著後面轉半圈。</p>
+    </div>
+    <div class="demo" data-demo="ycorners"></div>
+  </section>
+
+  <section class="step" id="yedges">
+    <div class="text">
+      <div class="eyebrow">步驟 8 · 公式 7</div>
+      <h2>頂層邊塊歸位，完成！</h2>
+      <p class="goal">目標：交換頂層邊塊，六面全部同色。</p>
+      <div class="alg-block">
+        <div class="alg"><span>R</span><span>U'</span><span>R</span><span>U</span><span>R</span><span>U</span><span>R</span><span>U'</span><span>R'</span><span>U'</span><span>R2</span></div>
+      </div>
+      <ol>
+        <li>找一面<b>整排都對好</b>的（角、邊、角三個同色），把它轉到<b>後面</b>，做公式。</li>
+        <li>還沒好就再做一次（同樣把完整的那面放後面）。</li>
+        <li>沒有任何一面完整：隨便做一次，就會出現完整的一面。</li>
+      </ol>
+      <p class="mnemonic">記法：前半段 R U' R U R U R U' 是右面和頂面輪流轉，最後 R' U' R2 收尾。</p>
+    </div>
+    <div class="demo" data-demo="yedges"></div>
+  </section>
+
+  <section class="step full" id="play">
+    <div class="text">
+      <div class="eyebrow">練習區</div>
+      <h2>自由練習</h2>
+      <p>每個按鈕上的箭頭就是轉動的方向，按下去方塊就會轉。用滑鼠移到按鈕上，大方塊也會先顯示箭頭。打亂之後，試著用上面的步驟還原。右邊的展開圖可以同時看到六個面。</p>
+    </div>
+    <div class="play">
+      <div class="views" id="playViews"></div>
+      <div>
+        <div class="pad" id="pad"></div>
+        <div class="tool">
+          <button type="button" id="btnScramble" class="primary">打亂</button>
+          <button type="button" id="btnUndo">復原上一步</button>
+          <button type="button" id="btnReset">回到完成狀態</button>
+        </div>
+        <p class="scramble" id="history">還沒有轉動。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    小提醒：剛開始每一步都慢慢來，比背公式更重要的是「看懂零件往哪裡跑」。熟練以後可以學 CFOP 等進階解法。
+  </footer>
+</div>
+
+<script>
+// CORE-START
+const FACES = { U:[0,1,0,'Y'], D:[0,-1,0,'W'], F:[0,0,1,'G'], B:[0,0,-1,'B'], R:[1,0,0,'O'], L:[-1,0,0,'R'] };
+const MOVES = { R:[0,1,-1], L:[0,-1,1], U:[1,1,-1], D:[1,-1,1], F:[2,1,-1], B:[2,-1,1] };
+function solved() {
+  const s = [];
+  for (const k in FACES) {
+    const [nx, ny, nz, c] = FACES[k], n = [nx, ny, nz];
+    const ax = n.findIndex(v => v !== 0);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+      const p = [0, 0, 0], free = [0, 1, 2].filter(i => i !== ax);
+      p[ax] = n[ax]; p[free[0]] = a; p[free[1]] = b;
+      s.push({ p, n: n.slice(), c, home: p.slice() });
+    }
+  }
+  return s;
+}
+function rot(v, axis, d) {
+  const [x, y, z] = v;
+  if (axis === 0) return d > 0 ? [x, -z, y] : [x, z, -y];
+  if (axis === 1) return d > 0 ? [z, y, -x] : [-z, y, x];
+  return d > 0 ? [-y, x, z] : [y, -x, z];
+}
+function parseAlg(str) { return (str || '').trim().split(/\s+/).filter(Boolean); }
+function invert(tokens) {
+  return tokens.slice().reverse().map(t => t.endsWith('2') ? t : t.endsWith("'") ? t[0] : t + "'");
+}
+function applyMove(s, tok) {
+  const [axis, layer, dir] = MOVES[tok[0]];
+  const times = tok.endsWith('2') ? 2 : 1, d = tok.endsWith("'") ? -dir : dir;
+  for (let i = 0; i < times; i++) for (const st of s) {
+    if (st.p[axis] !== layer) continue;
+    st.p = rot(st.p, axis, d); st.n = rot(st.n, axis, d);
+  }
+  return s;
+}
+function applyAlg(s, tokens) { for (const t of tokens) applyMove(s, t); return s; }
+function stateFrom(setup, moves) { return applyAlg(applyAlg(solved(), parseAlg(setup)), moves || []); }
+// CORE-END
+
+// ---- rendering ----
+const NS = 'http://www.w3.org/2000/svg';
+const MASKS = {
+  cross: st => isCenter(st.home) || (st.home[1] === -1 && isEdge(st.home)),
+  layer1: st => isCenter(st.home) || st.home[1] === -1,
+  layer2: st => isCenter(st.home) || st.home[1] <= 0,
+};
+function isCenter(h) { return h.filter(v => v !== 0).length === 1; }
+function isEdge(h) { return h.filter(v => v !== 0).length === 2; }
+function fillOf(st, mask) { return `var(--s-${mask && !MASKS[mask](st) ? 'X' : st.c})`; }
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const proj = ([x, y, z]) => [(x - z) * 0.866, (x + z) * 0.5 - y];
+
+// 立體圖：看得到上、前、右三面
+function makeIso(svg) {
+  svg.setAttribute('viewBox', '-2.9 -3.2 5.8 6.4');
+  const faces = [[0, 1, 0], [0, 0, 1], [1, 0, 0]];
+  for (const n of faces) {
+    const ax = n.findIndex(v => v), t = [0, 1, 2].filter(i => i !== ax);
+    const pts = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([a, b]) => {
+      const v = [0, 0, 0]; v[ax] = 1.5; v[t[0]] = a * 1.52; v[t[1]] = b * 1.52; return proj(v).join(',');
+    });
+    el('polygon', { points: pts.join(' '), class: 'body' }, svg);
+  }
+  const cells = {};
+  for (const n of faces) {
+    const ax = n.findIndex(v => v), t = [0, 1, 2].filter(i => i !== ax);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+      const c = [0, 0, 0]; c[ax] = 1.5; c[t[0]] = a; c[t[1]] = b;
+      const pts = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([u, v]) => {
+        const q = c.slice(); q[t[0]] += u * 0.44; q[t[1]] += v * 0.44; return proj(q).join(',');
+      });
+      const p = [0, 0, 0]; p[ax] = 1; p[t[0]] = a; p[t[1]] = b;
+      cells[p.join() + '|' + n.join()] = el('polygon', { points: pts.join(' '), class: 'st', 'stroke-linejoin': 'round' }, svg);
+    }
+  }
+  return cells;
+}
+// 平面格子：用 (位置, 法向量) → (欄, 列) 的對應畫出某幾面
+function makeGrid(svg, spec, cols, rows, size) {
+  svg.setAttribute('viewBox', `0 0 ${cols} ${rows}`);
+  svg.setAttribute('width', cols * size); svg.setAttribute('height', rows * size);
+  const cells = {};
+  for (const { n, at, ox, oy, thin } of spec) {
+    const ax = n.findIndex(v => v), t = [0, 1, 2].filter(i => i !== ax);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+      const p = [0, 0, 0]; p[ax] = n[ax]; p[t[0]] = a; p[t[1]] = b;
+      const pos = at(p); if (!pos) continue;
+      const [c, r] = pos;
+      let x = ox + c, y = oy + r, w = 1, h = 1;
+      if (thin === 'h') { h = 0.45; y += 0.5; }
+      if (thin === 'h0') { h = 0.45; y += 0.05; }
+      if (thin === 'v') { w = 0.45; x += 0.5; }
+      if (thin === 'v0') { w = 0.45; x += 0.05; }
+      cells[p.join() + '|' + n.join()] = el('rect', { x: x + 0.05, y: y + 0.05, width: w - 0.1, height: h - 0.1, rx: 0.08, class: 'st' }, svg);
+    }
+  }
+  return cells;
+}
+const TOP_SPEC = [
+  { n: [0, 1, 0], ox: 1, oy: 1, at: p => [p[0] + 1, p[2] + 1] },
+  { n: [0, 0, 1], ox: 1, oy: 4, thin: 'h0', at: p => p[1] === 1 ? [p[0] + 1, 0] : null },
+  { n: [0, 0, -1], ox: 1, oy: 0, thin: 'h', at: p => p[1] === 1 ? [p[0] + 1, 0] : null },
+  { n: [1, 0, 0], ox: 4, oy: 1, thin: 'v0', at: p => p[1] === 1 ? [0, p[2] + 1] : null },
+  { n: [-1, 0, 0], ox: 0, oy: 1, thin: 'v', at: p => p[1] === 1 ? [0, p[2] + 1] : null },
+];
+const BOTTOM_SPEC = [{ n: [0, -1, 0], ox: 0, oy: 0, at: p => [p[0] + 1, 1 - p[2]] }];
+const NET_SPEC = [
+  { n: [0, 1, 0], ox: 3, oy: 0, at: p => [p[0] + 1, p[2] + 1] },
+  { n: [-1, 0, 0], ox: 0, oy: 3, at: p => [p[2] + 1, 1 - p[1]] },
+  { n: [0, 0, 1], ox: 3, oy: 3, at: p => [p[0] + 1, 1 - p[1]] },
+  { n: [1, 0, 0], ox: 6, oy: 3, at: p => [1 - p[2], 1 - p[1]] },
+  { n: [0, 0, -1], ox: 9, oy: 3, at: p => [1 - p[0], 1 - p[1]] },
+  { n: [0, -1, 0], ox: 3, oy: 6, at: p => [p[0] + 1, 1 - p[2]] },
+];
+// ---- 轉動箭頭 ----
+// 每一層順時針轉時，在看得到的面上經過的路線；逆時針就反過來走
+const BELTS = {
+  R: [[1, -1.3, 1.5], [1, 1.5, 1.5], [1, 1.5, -1.3]],
+  L: [[-1, 1.5, -1.3], [-1, 1.5, 1.5], [-1, -1.3, 1.5]],
+  U: [[1.5, 1, -1.3], [1.5, 1, 1.5], [-1.3, 1, 1.5]],
+  D: [[-1.3, -1, 1.5], [1.5, -1, 1.5], [1.5, -1, -1.3]],
+  F: [[-1.3, 1.5, 1], [1.5, 1.5, 1], [1.5, -1.3, 1]],
+  B: [[1.5, -1.3, -1], [1.5, 1.5, -1], [-1.3, 1.5, -1]],
+};
+// 俯視圖上的直線箭頭（D 層看不到，所以沒有）
+const TOP_LINES = {
+  R: [[3.5, 3.85], [3.5, 1.15]], L: [[1.5, 1.15], [1.5, 3.85]],
+  F: [[1.15, 3.5], [3.85, 3.5]], B: [[3.85, 1.5], [1.15, 1.5]],
+};
+function arcPoints(map) {
+  const pts = [];
+  for (let i = 0; i <= 24; i++) { const a = (-200 + i * 11.5) * Math.PI / 180; pts.push(map(Math.cos(a), Math.sin(a))); }
+  return pts;
+}
+// u 向右、v 向下（正對那一面看），角度遞增就是順時針
+const FACE_ARC = {
+  U: (u, v) => proj([u * 0.8, 1.5, v * 0.8]),
+  F: (u, v) => proj([u * 0.8, -v * 0.8, 1.5]),
+  R: (u, v) => proj([1.5, -v * 0.8, -u * 0.8]),
+};
+function arrowLines(kind, tok) {
+  const f = tok[0], lines = [];
+  if (kind === 'iso') {
+    lines.push(BELTS[f].map(proj));
+    if (FACE_ARC[f]) lines.push(arcPoints(FACE_ARC[f]));
+  } else if (kind === 'top') {
+    if (TOP_LINES[f]) lines.push(TOP_LINES[f]);
+    if (f === 'U') lines.push(arcPoints((u, v) => [2.5 + u, 2.5 + v]));
+  }
+  return tok.endsWith("'") ? lines.map(l => l.slice().reverse()) : lines;
+}
+function drawArrow(svg, kind, tok) {
+  svg.querySelectorAll('.arrow').forEach(g => g.remove());
+  if (!tok) return;
+  for (const pts of arrowLines(kind, tok)) {
+    const g = el('g', { class: 'arrow' }, svg);
+    const [x2, y2] = pts[pts.length - 1], [x1, y1] = pts[pts.length - 2];
+    const len = Math.hypot(x2 - x1, y2 - y1), dx = (x2 - x1) / len, dy = (y2 - y1) / len;
+    const head = back => {
+      const x = x2 - dx * back, y = y2 - dy * back, s = 0.5, w = 0.3;
+      return [[x, y], [x - dx * s - dy * w, y - dy * s + dx * w], [x - dx * s + dy * w, y - dy * s - dx * w]].map(p => p.join(',')).join(' ');
+    };
+    const body = pts.slice(0, -1).concat([[x2 - dx * 0.35, y2 - dy * 0.35]]);
+    const d = 'M' + body.map(p => p.join(',')).join('L');
+    const heads = tok.endsWith('2') ? [0, 0.42] : [0];
+    el('path', { d, class: 'halo', 'stroke-width': 0.34 }, g);
+    for (const b of heads) el('polygon', { points: head(b), class: 'halo', 'stroke-width': 0.18 }, g);
+    el('path', { d, class: 'ink', 'stroke-width': 0.16 }, g);
+    for (const b of heads) el('polygon', { points: head(b), class: 'ink', 'stroke-width': 0.02 }, g);
+  }
+}
+// 手的動作，方向都是從正前方看
+const HOW = {
+  R: ['右面', '往上推', '往下拉'], L: ['左面', '往下拉', '往上推'],
+  U: ['上層', '往左撥', '往右撥'], D: ['下層', '往右撥', '往左撥'],
+  F: ['前面', '往右轉，像時鐘', '往左轉，和時鐘相反'], B: ['後面', '往左轉', '往右轉'],
+};
+function howTo(tok) {
+  const [face, cw, ccw] = HOW[tok[0]];
+  if (tok.endsWith('2')) return face + '轉半圈（同方向轉兩下）';
+  return face + (tok.endsWith("'") ? ccw : cw);
+}
+function paint(cellSets, state, mask) {
+  for (const st of state) {
+    const k = st.p.join() + '|' + st.n.join();
+    for (const cells of cellSets) if (cells[k]) cells[k].setAttribute('fill', fillOf(st, mask));
+  }
+}
+function buildViews(container, kinds) {
+  const sets = [];
+  for (const kind of kinds) {
+    const fig = document.createElement('figure');
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('role', 'img');
+    let label = '';
+    if (kind === 'iso') { sets.push(makeIso(svg)); svg.setAttribute('width', 190); label = '立體圖（上・前・右）'; }
+    if (kind === 'bottom') { sets.push(makeGrid(svg, BOTTOM_SPEC, 3, 3, 30)); label = '底面（往上翻來看）'; }
+    if (kind === 'top') { sets.push(makeGrid(svg, TOP_SPEC, 5, 5, 38)); label = '俯視頂層（下方是前面）'; }
+    if (kind === 'net') { sets.push(makeGrid(svg, NET_SPEC, 12, 9, 26)); label = '展開圖'; }
+    svg.setAttribute('aria-label', label);
+    fig.appendChild(svg);
+    sets[sets.length - 1].view = { svg, kind };
+    const cap = document.createElement('figcaption'); cap.textContent = label; fig.appendChild(cap);
+    container.appendChild(fig);
+  }
+  return sets;
+}
+
+// ---- 教學示範資料：setup 從完成狀態套用，alg 是要播放的步驟 ----
+const SEXY = "R U R' U'", SUNE = "R U R' U R U2 R'", CR = "F R U R' U' F'";
+const AP = "R' F R' B2 R F' R' B2 R2", UP = "R U' R U R U R U' R' U' R2";
+const rep = (a, n) => Array(n).fill(a).join(' ');
+const inv = a => invert(parseAlg(a)).join(' ');
+const DEMOS = {
+  daisy: { views: ['iso', 'bottom'], mask: 'cross', cases: [
+    { name: '小白花完成的樣子', setup: "F2 U R2 U2 B2 U L2", alg: '', note: '四片白色花瓣圍著黃色中心。' },
+  ] },
+  cross: { views: ['iso', 'bottom'], mask: 'cross', cases: [
+    { name: '小白花 → 白十字', setup: "F2 U R2 U2 B2 U L2", alg: "L2 U' B2 U2 R2 U' F2", note: '每片花瓣先對齊側面中心，再轉 180° 翻下去。' },
+  ] },
+  corners: { views: ['iso', 'bottom'], mask: 'layer1', cases: [
+    { name: '白色朝右', setup: inv(SEXY), alg: SEXY, note: '做 1 次右手公式。' },
+    { name: '白色朝上', setup: inv(rep(SEXY, 3)), alg: rep(SEXY, 3), note: '做 3 次右手公式。' },
+    { name: '白色朝前', setup: inv(rep(SEXY, 5)), alg: rep(SEXY, 5), note: '做 5 次右手公式。' },
+  ] },
+  middle: { views: ['iso'], mask: 'layer2', cases: [
+    { name: '往右放', setup: inv("U R U' R' U' F' U F"), alg: "U R U' R' U' F' U F", note: '綠色對齊前面，頂上是橘色 → 往右（橘色那面）放。' },
+    { name: '往左放', setup: inv("U' L' U L U F U' F'"), alg: "U' L' U L U F U' F'", note: '綠色對齊前面，頂上是紅色 → 往左（紅色那面）放。' },
+  ] },
+  ycross: { views: ['top', 'iso'], cases: [
+    { name: '一點', setup: inv(`${CR} U2 ${CR} ${CR}`), alg: `${CR} U2 ${CR} ${CR}`, note: '一點 → L 形 → 轉好方向 → 一字 → 十字。' },
+    { name: 'L 形', setup: inv(`${CR} ${CR}`), alg: `${CR} ${CR}`, note: 'L 的兩隻腳指向後方和左方。' },
+    { name: '一字形', setup: inv(CR), alg: CR, note: '一字要擺成橫的。' },
+  ] },
+  yface: { views: ['top', 'iso'], cases: [
+    { name: '1 個（小魚）', setup: inv(SUNE), alg: SUNE, note: '黃色角塊放左前，做一次就好。' },
+    { name: '0 個', setup: inv(`${SUNE} ${SUNE}`), alg: `${SUNE} ${SUNE}`, note: '左前角塊黃色朝左 → 做一次後變成小魚 → 再做一次。' },
+  ] },
+  ycorners: { views: ['top', 'iso'], cases: [
+    { name: '車燈在後面', setup: inv(AP), alg: AP, note: '後面兩個角同色（車燈），做一次公式。' },
+  ] },
+  yedges: { views: ['top', 'iso'], cases: [
+    { name: '完整的一面放後面', setup: inv(UP), alg: UP, note: '後面整排藍色已經對好，做一次就完成。' },
+  ] },
+};
+
+function mountDemo(root, cfg) {
+  let ci = 0, k = 0, timer = null;
+  const tabs = document.createElement('div'); tabs.className = 'tabs';
+  const views = document.createElement('div'); views.className = 'views';
+  const moves = document.createElement('div'); moves.className = 'moves';
+  const ctrl = document.createElement('div'); ctrl.className = 'ctrl';
+  const cap = document.createElement('p'); cap.className = 'now'; cap.setAttribute('aria-live', 'polite');
+  root.append(tabs, views, moves, ctrl, cap);
+  const sets = buildViews(views, cfg.views);
+  const tabBtns = cfg.cases.map((c, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = c.name;
+    b.addEventListener('click', () => { ci = i; k = 0; stop(); renderMoves(); draw(); });
+    tabs.appendChild(b); return b;
+  });
+  if (cfg.cases.length < 2) tabs.hidden = true;
+  const mk = (txt, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; if (cls) b.className = cls; b.addEventListener('click', fn); ctrl.appendChild(b); return b; };
+  const bReset = mk('⟲ 重來', () => { stop(); k = 0; draw(); });
+  const bPrev = mk('◀ 上一步', () => { stop(); if (k > 0) k--; draw(); });
+  const bPlay = mk('▶ 播放', () => timer ? stop() : play(), 'primary');
+  const bNext = mk('下一步 ▶', () => { stop(); if (k < tokens().length) k++; draw(); });
+  const tokens = () => parseAlg(cfg.cases[ci].alg);
+  function renderMoves() {
+    moves.innerHTML = '';
+    const toks = tokens();
+    moves.hidden = toks.length === 0; ctrl.hidden = toks.length === 0;
+    if (!toks.length) return;
+    toks.forEach((t, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.addEventListener('click', () => { stop(); k = i; draw(); });
+      moves.appendChild(b);
+    });
+  }
+  function draw() {
+    const c = cfg.cases[ci], toks = tokens();
+    paint(sets, stateFrom(c.setup, toks.slice(0, k)), cfg.mask);
+    tabBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === ci)));
+    [...moves.children].forEach((b, i) => {
+      b.classList.toggle('cur', i === k);
+      b.classList.toggle('done', i < k);
+    });
+    const next = toks[k];
+    for (const s of sets) drawArrow(s.view.svg, s.view.kind, next);
+    cap.textContent = '';
+    if (next) {
+      const b = document.createElement('b'); b.textContent = next;
+      cap.append(b, howTo(next));
+    } else if (toks.length) cap.append('完成這一步！');
+    const small = document.createElement('small'); small.textContent = c.note; cap.append(small);
+    bPlay.textContent = timer ? '❚❚ 暫停' : '▶ 播放';
+    bPrev.disabled = k === 0; bNext.disabled = k >= toks.length;
+  }
+  function play() {
+    if (k >= tokens().length) k = 0;
+    timer = setInterval(() => {
+      if (k >= tokens().length) { stop(); return; }
+      k++; draw();
+    }, 1600);
+    draw();
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } draw(); }
+  renderMoves(); draw();
+}
+
+document.querySelectorAll('[data-demo]').forEach(r => mountDemo(r, DEMOS[r.dataset.demo]));
+
+// hero
+paint([makeIso(document.getElementById('heroCube'))], stateFrom("R U F' L2 D B'"));
+
+// notation cards
+const NOTES = ['R', "R'", 'L', "L'", 'U', "U'", 'D', "D'", 'F', "F'", 'B', "B'", 'R2', 'U2'];
+const COLOR_NAME = { Y: '黃', W: '白', G: '綠', B: '藍', O: '橘', R: '紅' };
+// 轉完後拿哪一排對顏色：[位置, 面, 說法]
+const CHECK = {
+  R: [[1, 0, 1], [0, 0, 1], '前面右邊那排'], L: [[-1, 0, 1], [0, 0, 1], '前面左邊那排'],
+  U: [[0, 1, 1], [0, 0, 1], '前面最上排'], D: [[0, -1, 1], [0, 0, 1], '前面最下排'],
+  F: [[0, 1, 1], [0, 1, 0], '上面靠自己那排'], B: [[0, 1, -1], [0, 1, 0], '上面最遠那排'],
+};
+const grid = document.getElementById('notationGrid');
+for (const m of NOTES) {
+  const card = document.createElement('button'); card.type = 'button'; card.className = 'note-card';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', 140); svg.setAttribute('aria-hidden', 'true');
+  const b = document.createElement('b'); b.textContent = m;
+  const act = document.createElement('span'); act.className = 'do'; act.textContent = howTo(m);
+  const chk = document.createElement('span');
+  const flip = document.createElement('span'); flip.className = 'flip';
+  card.append(svg, b, act, chk, flip); grid.appendChild(card);
+  const cells = makeIso(svg), after = stateFrom(m), [p, n, where] = CHECK[m[0]];
+  const hit = after.find(st => st.p.join() === p.join() && st.n.join() === n.join());
+  chk.textContent = '轉完：' + where + '變' + COLOR_NAME[hit.c] + '色';
+  let turned = false;
+  const show = () => {
+    paint([cells], turned ? after : solved());
+    drawArrow(svg, 'iso', turned ? null : m);
+    flip.textContent = turned ? '點一下看箭頭' : '點一下看轉完';
+  };
+  card.addEventListener('click', () => { turned = !turned; show(); });
+  show();
+}
+
+// playground
+const playSets = buildViews(document.getElementById('playViews'), ['iso', 'net']);
+let playState = solved(), hist = [];
+function redrawPlay() {
+  paint(playSets, playState);
+  document.getElementById('history').textContent = hist.length ? '目前轉動：' + hist.join(' ') : '還沒有轉動。';
+}
+const pad = document.getElementById('pad');
+for (const f of ['U', 'D', 'F', 'B', 'R', 'L']) for (const suf of ['', "'"]) {
+  const t = f + suf, b = document.createElement('button'); b.type = 'button';
+  const icon = document.createElementNS(NS, 'svg'); icon.setAttribute('aria-hidden', 'true');
+  for (const c of Object.values(makeIso(icon))) c.setAttribute('fill', '#e3e5e8');
+  drawArrow(icon, 'iso', t);
+  const way = document.createElement('small'); way.textContent = howTo(t).split('，')[0];
+  b.append(icon, t, way);
+  const preview = on => drawArrow(playSets[0].view.svg, 'iso', on ? t : null);
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') preview(true); });
+  b.addEventListener('pointerleave', () => preview(false));
+  b.addEventListener('click', () => { applyMove(playState, t); hist.push(t); redrawPlay(); });
+  pad.appendChild(b);
+}
+document.getElementById('btnScramble').addEventListener('click', () => {
+  const fs = 'UDFBRL', sufs = ['', "'", '2']; const seq = []; let last = '';
+  while (seq.length < 20) {
+    const f = fs[Math.floor(Math.random() * 6)]; if (f === last) continue;
+    last = f; seq.push(f + sufs[Math.floor(Math.random() * 3)]);
+  }
+  playState = applyAlg(solved(), seq); hist = ['（打亂）' + seq.join(' ')]; redrawPlay();
+});
+document.getElementById('btnUndo').addEventListener('click', () => {
+  if (!hist.length || hist[hist.length - 1].startsWith('（')) return;
+  applyMove(playState, invert([hist.pop()])[0]); redrawPlay();
+});
+document.getElementById('btnReset').addEventListener('click', () => { playState = solved(); hist = []; redrawPlay(); });
+redrawPlay();
+</script>
+</body>
+</html>
