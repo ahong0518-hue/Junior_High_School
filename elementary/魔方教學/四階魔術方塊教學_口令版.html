@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>四階方塊口令版</title>
+<meta name="claude:search" content="四階魔術方塊（4x4）教學的小朋友版，繁體中文，不用英文記號。每個轉法用中文加箭頭表示，公式改成唸得出來的口令，例如「滑過去、上、左、下、滑回來」。一次只看一小課，配上大方塊、箭頭和播放按鈕，可以讓電腦唸口令，學會了打勾。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+/* Layout: 上面五個關卡色塊，下面一次一課；左邊大方塊、右邊口令 */
+:root {
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+  --bg: #ffffff; --fg: #16181c; --muted: #565d66; --line: #d5d9de; --soft: #f1f3f5;
+  --go: #1552c4; --on-go: #ffffff; --wide: #ffe08a; --on-wide: #3d2c00; --mid: #ffc9c4; --on-mid: #4d0f0a;
+  --plastic: #17181b;
+  --s-W: #f7f7f2; --s-Y: #ffd21f; --s-G: #12a150; --s-B: #1e5bd6; --s-O: #ff7a1a; --s-R: #d6262b; --s-X: #a3a8ae;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --bg: #16181c; --fg: #f2f4f6; --muted: #aeb6bf; --line: #3a4048; --soft: #22262c; --go: #8ab6ff; --on-go: #0b1a33; --plastic: #050506; --s-X: #555b62; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --bg: #16181c; --fg: #f2f4f6; --muted: #aeb6bf; --line: #3a4048; --soft: #22262c; --go: #8ab6ff; --on-go: #0b1a33; --plastic: #050506; --s-X: #555b62; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 500 18px/1.6 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+.wrap { max-width: 1060px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, p, ul { margin: 0; }
+h1 { font-size: 1.3rem; font-weight: 900; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+.levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 12px; }
+.levels button { border: 3px solid var(--plastic); border-radius: 10px; min-height: 56px; padding: 4px; font-weight: 900; color: #16181c; line-height: 1.25; }
+.levels button[data-dark] { color: #fff; }
+.levels button[aria-current="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 7px var(--go); }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.dots button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); font-weight: 700; padding: 0 12px; }
+.dots button.ok::after { content: " ✓"; color: var(--go); font-weight: 900; }
+.dots button[aria-current="true"] { border-color: var(--go); background: var(--soft); }
+.lesson { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 20px 40px; margin-top: 20px; align-items: start; }
+.cube { text-align: center; }
+.cube svg { width: 100%; height: auto; }
+#iso { max-width: 340px; }
+#topv { max-width: 170px; }
+#topcap:not([hidden]) + #iso { max-width: 270px; }
+#voice { grid-column: 1 / -1; }
+.cube p { font-size: .9rem; color: var(--muted); }
+h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 900; line-height: 1.2; text-wrap: balance; }
+.look { margin-top: 10px; font-size: 1.12rem; }
+.look ul { padding-left: 1.2em; }
+.look li + li { margin-top: 4px; }
+.chant { margin-top: 16px; font-size: 1.5rem; font-weight: 900; line-height: 1.4; }
+.now { margin-top: 16px; background: var(--soft); border-radius: 14px; padding: 12px 16px; min-height: 108px; }
+.now b { display: block; font-size: 1.9rem; font-weight: 900; line-height: 1.3; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.chips button { border: 2px solid var(--line); border-radius: 10px; background: var(--bg); padding: 4px 9px; min-height: 48px; font-weight: 900; line-height: 1.25; white-space: nowrap; }
+.chips small { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.chips .wide, .key .wide { background: var(--wide); color: var(--on-wide); }
+.chips .inner, .key .inner { background: var(--mid); color: var(--on-mid); }
+.chips .wide small, .chips .inner small { color: inherit; }
+.chips .done { opacity: .45; }
+.chips .cur { border-color: var(--go); box-shadow: 0 0 0 2px var(--go); }
+.ctrl { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 14px; }
+.ctrl button, .foot button { min-height: 52px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); font-weight: 700; padding: 6px 12px; }
+.ctrl .big { background: var(--go); border-color: var(--go); color: var(--on-go); font-size: 1.15rem; font-weight: 900; }
+.ctrl button:disabled { opacity: .4; cursor: default; }
+.care { margin-top: 14px; font-size: 1rem; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: 26px; padding-top: 18px; border-top: 2px solid var(--line); }
+.foot .got { background: var(--go); border-color: var(--go); color: var(--on-go); font-weight: 900; }
+.key { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: .95rem; }
+.key span { padding: 2px 10px; border-radius: 8px; border: 2px solid var(--line); }
+.sheet { margin-top: 20px; }
+.sheet > div { padding-block: 14px; border-top: 2px solid var(--line); }
+.sheet .chips { margin-top: 6px; }
+.sheet .chips span { border: 2px solid var(--line); border-radius: 10px; padding: 3px 9px; font-weight: 900; white-space: nowrap; }
+.sheet .say { font-weight: 900; color: var(--go); }
+.sheet a { color: var(--go); }
+svg .st { transition: fill .22s ease; stroke: var(--plastic); stroke-width: .06; }
+svg .body { fill: var(--plastic); }
+.arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.arrow .halo { stroke: #fff; fill: #fff; }
+.arrow .ink { stroke: #111; fill: #111; }
+.arrow path { fill: none !important; }
+@media (max-width: 780px) {
+  .lesson { grid-template-columns: minmax(0, 1fr); }
+  .lesson { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 16px; }
+  .lesson > div:last-child { display: contents; }
+  .cube { order: 1; margin-top: 12px; } #player { order: 2; } .care { order: 3; }
+  .now { margin-top: 10px; min-height: 92px; }
+  #iso { max-width: 230px; } #topv { max-width: 120px; } #topcap:not([hidden]) + #iso { max-width: 200px; }
+  .levels { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { svg .st { transition: none; } }
+</style>
+</head>
+<body><nav class="jhs-nav" style="font-size:0.85rem;line-height:1.6;padding:8px 14px;background:#eef1f6;border-bottom:1px solid #d7dde6;color:#2c3e50"><a href="../../index.html" style="color:#3d5a80;text-decoration:none">🏠 回首頁</a>&nbsp;›&nbsp;<a href="../index.html" style="color:#3d5a80;text-decoration:none">🎒 國小</a>&nbsp;›&nbsp;<a href="index.html" style="color:#3d5a80;text-decoration:none">🧩 魔方教學</a>&nbsp;›&nbsp;四階口令版&nbsp;|&nbsp;<a href="四階魔術方塊教學.html" style="color:#3d5a80;text-decoration:none">四階原版 →</a></nav>
+<div class="wrap">
+  <h1>四階方塊口令版</h1>
+  <nav class="levels" id="levels" aria-label="關卡"></nav>
+  <nav class="dots" id="dots" aria-label="這一關的小課"></nav>
+  <main class="lesson" id="lesson">
+    <div class="cube">
+      <svg id="topv" role="img" aria-label="從上面往下看"></svg>
+      <p id="topcap">從上面往下看，下面那排是前面</p>
+      <svg id="iso" role="img" aria-label="方塊立體圖"></svg>
+    </div>
+    <div>
+      <h2 id="title"></h2>
+      <div class="look" id="look"></div>
+      <p class="chant" id="chant"></p>
+      <div id="player">
+        <div class="now" id="now" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <div class="ctrl">
+          <button type="button" id="prev">退一步</button>
+          <button type="button" id="next" class="big">轉這一下</button>
+          <button type="button" id="again">重來</button>
+          <button type="button" id="auto">自動播放</button>
+          <button type="button" id="voice" aria-pressed="false">唸口令：關</button>
+        </div>
+      </div>
+      <p class="care" id="care"></p>
+    </div>
+  </main>
+  <div class="sheet" id="sheet" hidden></div>
+  <div class="foot">
+    <button type="button" id="back">上一課</button>
+    <button type="button" id="got" class="got">我會了，下一課</button>
+  </div>
+</div>
+<script>
+// 四階：每格寬 1，座標是 ±0.5（內層）和 ±1.5（外層）
+const FACES = { U: [0, 1, 0, 'Y'], D: [0, -1, 0, 'W'], F: [0, 0, 1, 'G'], B: [0, 0, -1, 'B'], R: [1, 0, 0, 'O'], L: [-1, 0, 0, 'R'] };
+const MOVES = { R: [0, 1, -1], L: [0, -1, 1], U: [1, 1, -1], D: [1, -1, 1], F: [2, 1, -1], B: [2, -1, 1] };
+const LINE = [-1.5, -0.5, 0.5, 1.5];
+function solved(scheme) {
+  const s = [];
+  for (const k in FACES) {
+    const n = FACES[k].slice(0, 3), c = scheme ? scheme[k] : FACES[k][3];
+    const ax = n.findIndex(v => v !== 0), [i, j] = [0, 1, 2].filter(a => a !== ax);
+    for (const a of LINE) for (const b of LINE) {
+      const p = [0, 0, 0]; p[ax] = n[ax] * 1.5; p[i] = a; p[j] = b;
+      s.push({ p, n: n.slice(), c, home: p.slice() });
+    }
+  }
+  return s;
+}
+function rot(v, axis, d) {
+  const [x, y, z] = v;
+  if (axis === 0) return d > 0 ? [x, -z, y] : [x, z, -y];
+  if (axis === 1) return d > 0 ? [z, y, -x] : [-z, y, x];
+  return d > 0 ? [-y, x, z] : [y, -x, z];
+}
+// 記號：R 外面一層、Rw 外面兩層一起、r 只有裡面那層
+function parts(tok) {
+  const up = tok[0].toUpperCase();
+  const kind = tok[0] !== up ? 'inner' : tok[1] === 'w' ? 'wide' : 'outer';
+  return { face: up, kind, half: tok.endsWith('2'), prime: tok.endsWith("'") };
+}
+function layersOf(kind) { return kind === 'outer' ? [1.5] : kind === 'inner' ? [0.5] : [1.5, 0.5]; }
+function parseAlg(str) { return (str || '').trim().split(/\s+/).filter(Boolean); }
+function invert(tokens) { return tokens.slice().reverse().map(t => t.endsWith('2') ? t : t.endsWith("'") ? t.slice(0, -1) : t + "'"); }
+function applyMove(s, tok) {
+  const m = parts(tok), [axis, side, dir] = MOVES[m.face], layers = layersOf(m.kind);
+  const d = m.prime ? -dir : dir;
+  for (let i = 0; i < (m.half ? 2 : 1); i++) for (const st of s) {
+    if (!layers.includes(st.p[axis] * side)) continue;
+    st.p = rot(st.p, axis, d); st.n = rot(st.n, axis, d);
+  }
+  return s;
+}
+function applyAlg(s, tokens) { for (const t of tokens) applyMove(s, t); return s; }
+function stateFrom(setup, moves, scheme) { return applyAlg(applyAlg(solved(scheme), parseAlg(setup)), moves || []); }
+
+// ---- 繪圖 ----
+const NS = 'http://www.w3.org/2000/svg';
+const outs = h => h.filter(v => Math.abs(v) === 1.5).length;
+const slot = h => (h[1] === 1.5 ? 'U' : h[1] === -1.5 ? 'D' : '') + (h[2] === 1.5 ? 'F' : h[2] === -1.5 ? 'B' : '') + (h[0] === 1.5 ? 'R' : h[0] === -1.5 ? 'L' : '');
+const isCenter = st => outs(st.home) === 1;
+const only = (...slots) => st => isCenter(st) || (outs(st.home) === 2 && slots.includes(slot(st.home)));
+const MASKS = { centers: isCenter, pairL: only('UL'), pairR: only('UR'), last2: only('FL', 'FR') };
+function fillOf(st, mask) { return `var(--s-${mask && !MASKS[mask](st) ? 'X' : st.c})`; }
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const proj = ([x, y, z]) => [(x - z) * 0.866, (x + z) * 0.5 - y];
+const CORNERS = [[1, 1], [1, -1], [-1, -1], [-1, 1]];
+const freeAxes = n => [0, 1, 2].filter(i => !n[i]);
+
+function makeIso(svg) {
+  svg.setAttribute('viewBox', '-3.7 -4.2 7.4 8.4');
+  const cells = {}, faces = [[0, 1, 0], [0, 0, 1], [1, 0, 0]];
+  const quad = (n, a, b, r, cls) => {
+    const [i, j] = freeAxes(n), pts = CORNERS.map(([u, v]) => {
+      const q = n.map(x => x * 2); q[i] = a + u * r; q[j] = b + v * r; return proj(q).join(',');
+    });
+    return el('polygon', { points: pts.join(' '), class: cls }, svg);
+  };
+  for (const n of faces) quad(n, 0, 0, 2.03, 'body');
+  for (const n of faces) for (const a of LINE) for (const b of LINE) {
+    const [i, j] = freeAxes(n), p = n.map(x => x * 1.5); p[i] = a; p[j] = b;
+    cells[p.join() + '|' + n.join()] = quad(n, a, b, 0.44, 'st');
+  }
+  return cells;
+}
+function makeGrid(svg, spec, cols, rows, size) {
+  svg.setAttribute('viewBox', `0 0 ${cols} ${rows}`);
+  svg.setAttribute('width', cols * size); svg.setAttribute('height', rows * size);
+  const cells = {};
+  for (const { n, at, ox, oy, thin } of spec) for (const a of LINE) for (const b of LINE) {
+    const [i, j] = freeAxes(n), p = n.map(x => x * 1.5); p[i] = a; p[j] = b;
+    const pos = at(p); if (!pos) continue;
+    let x = ox + pos[0], y = oy + pos[1], w = 1, h = 1;
+    if (thin === 'far') { h = 0.45; y += 0.5; }
+    if (thin === 'near') { h = 0.45; y += 0.05; }
+    if (thin === 'right') { w = 0.45; x += 0.05; }
+    if (thin === 'left') { w = 0.45; x += 0.5; }
+    cells[p.join() + '|' + n.join()] = el('rect', { x: x + 0.05, y: y + 0.05, width: w - 0.1, height: h - 0.1, rx: 0.08, class: 'st' }, svg);
+  }
+  return cells;
+}
+const m = 1.5, top1 = f => p => p[1] === 1.5 ? f(p) : null;
+const TOP_SPEC = [
+  { n: [0, 1, 0], ox: 1, oy: 1, at: p => [p[0] + m, p[2] + m] },
+  { n: [0, 0, 1], ox: 1, oy: 5, thin: 'near', at: top1(p => [p[0] + m, 0]) },
+  { n: [0, 0, -1], ox: 1, oy: 0, thin: 'far', at: top1(p => [p[0] + m, 0]) },
+  { n: [1, 0, 0], ox: 5, oy: 1, thin: 'right', at: top1(p => [0, p[2] + m]) },
+  { n: [-1, 0, 0], ox: 0, oy: 1, thin: 'left', at: top1(p => [0, p[2] + m]) },
+];
+const NET_SPEC = [
+  { n: [0, 1, 0], ox: 4, oy: 0, at: p => [p[0] + m, p[2] + m] },
+  { n: [-1, 0, 0], ox: 0, oy: 4, at: p => [p[2] + m, m - p[1]] },
+  { n: [0, 0, 1], ox: 4, oy: 4, at: p => [p[0] + m, m - p[1]] },
+  { n: [1, 0, 0], ox: 8, oy: 4, at: p => [m - p[2], m - p[1]] },
+  { n: [0, 0, -1], ox: 12, oy: 4, at: p => [m - p[0], m - p[1]] },
+  { n: [0, -1, 0], ox: 4, oy: 8, at: p => [p[0] + m, m - p[2]] },
+];
+function paint(cellSets, state, mask) {
+  for (const st of state) {
+    const k = st.p.join() + '|' + st.n.join();
+    for (const cells of cellSets) if (cells[k]) cells[k].setAttribute('fill', fillOf(st, mask));
+  }
+}
+function buildViews(container, kinds) {
+  const sets = [];
+  for (const kind of kinds) {
+    const fig = document.createElement('figure'), svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('role', 'img');
+    let label = '';
+    if (kind === 'iso') { sets.push(makeIso(svg)); svg.setAttribute('width', 220); label = '立體圖（上・前・右）'; }
+    if (kind === 'top') { sets.push(makeGrid(svg, TOP_SPEC, 6, 6, 32)); label = '從上面往下看（下方是前面）'; }
+    if (kind === 'net') { sets.push(makeGrid(svg, NET_SPEC, 16, 12, 20)); label = '展開圖'; }
+    svg.setAttribute('aria-label', label);
+    sets[sets.length - 1].view = { svg, kind };
+    const cap = document.createElement('figcaption'); cap.textContent = label;
+    fig.append(svg, cap); container.appendChild(fig);
+  }
+  return sets;
+}
+
+// ---- 轉動箭頭 ----
+// l 是那一層的座標；路線是順時針轉時在看得到的面上經過的地方
+const BELTS = {
+  R: l => [[l, -1.8, 2], [l, 2, 2], [l, 2, -1.8]],
+  L: l => [[-l, 2, -1.8], [-l, 2, 2], [-l, -1.8, 2]],
+  U: l => [[2, l, -1.8], [2, l, 2], [-1.8, l, 2]],
+  D: l => [[-1.8, -l, 2], [2, -l, 2], [2, -l, -1.8]],
+  F: l => [[-1.8, 2, l], [2, 2, l], [2, -1.8, l]],
+  B: l => [[2, -1.8, -l], [2, 2, -l], [-1.8, 2, -l]],
+};
+const TOP_LINES = {
+  R: l => [[3 + l, 4.85], [3 + l, 1.15]], L: l => [[3 - l, 1.15], [3 - l, 4.85]],
+  F: l => [[1.15, 3 + l], [4.85, 3 + l]], B: l => [[4.85, 3 - l], [1.15, 3 - l]],
+};
+function arcPoints(map) {
+  const pts = [];
+  for (let i = 0; i <= 24; i++) { const a = (-200 + i * 11.5) * Math.PI / 180; pts.push(map(Math.cos(a), Math.sin(a))); }
+  return pts;
+}
+const FACE_ARC = {
+  U: (u, v) => proj([u * 1.1, 2, v * 1.1]),
+  F: (u, v) => proj([u * 1.1, -v * 1.1, 2]),
+  R: (u, v) => proj([2, -v * 1.1, -u * 1.1]),
+};
+function arrowLines(kind, tok) {
+  const { face, kind: how, prime } = parts(tok), lines = [];
+  if (kind === 'iso') {
+    for (const l of layersOf(how)) lines.push(BELTS[face](l).map(proj));
+    if (FACE_ARC[face] && how !== 'inner') lines.push(arcPoints(FACE_ARC[face]));
+  } else if (kind === 'top') {
+    if (TOP_LINES[face]) for (const l of layersOf(how)) lines.push(TOP_LINES[face](l));
+    if (face === 'U' && how !== 'inner') lines.push(arcPoints((u, v) => [3 + u * 1.2, 3 + v * 1.2]));
+  }
+  return prime ? lines.map(l => l.slice().reverse()) : lines;
+}
+function drawArrow(svg, kind, tok) {
+  svg.querySelectorAll('.arrow').forEach(g => g.remove());
+  if (!tok) return;
+  for (const pts of arrowLines(kind, tok)) {
+    const g = el('g', { class: 'arrow' }, svg);
+    const [x2, y2] = pts[pts.length - 1], [x1, y1] = pts[pts.length - 2];
+    const len = Math.hypot(x2 - x1, y2 - y1), dx = (x2 - x1) / len, dy = (y2 - y1) / len;
+    const head = back => {
+      const x = x2 - dx * back, y = y2 - dy * back, s = 0.5, w = 0.3;
+      return [[x, y], [x - dx * s - dy * w, y - dy * s + dx * w], [x - dx * s + dy * w, y - dy * s - dx * w]].map(p => p.join(',')).join(' ');
+    };
+    const body = pts.slice(0, -1).concat([[x2 - dx * 0.35, y2 - dy * 0.35]]);
+    const d = 'M' + body.map(p => p.join(',')).join('L');
+    const heads = tok.endsWith('2') ? [0, 0.42] : [0];
+    el('path', { d, class: 'halo', 'stroke-width': 0.34 }, g);
+    for (const b of heads) el('polygon', { points: head(b), class: 'halo', 'stroke-width': 0.18 }, g);
+    el('path', { d, class: 'ink', 'stroke-width': 0.16 }, g);
+    for (const b of heads) el('polygon', { points: head(b), class: 'ink', 'stroke-width': 0.02 }, g);
+  }
+}
+// ---- 中文口令：單層白色、雙層黃色、夾心紅色 ----
+const FACE_NAME = { R: '右', L: '左', U: '頂', D: '底', F: '前', B: '後' };
+const TURN = { R: ['↑', '↓'], L: ['↓', '↑'], U: ['←', '→'], D: ['→', '←'], F: ['↻', '↺'], B: ['↺', '↻'] };
+const VERB = {
+  R: ['往上推', '往下拉'], L: ['往下拉', '往上推'], U: ['往左撥', '往右撥'], D: ['往右撥', '往左撥'],
+  F: ['照時鐘方向轉', '跟時鐘相反轉'], B: ['跟時鐘相反轉', '照時鐘方向轉'],
+};
+const SIDE = { R: '右邊', L: '左邊', U: '上面', D: '下面', F: '前面', B: '後面' };
+function chipText(tok) {
+  const { face, kind, half, prime } = parts(tok);
+  return { outer: '', wide: '雙', inner: '夾心' }[kind] + FACE_NAME[face] + (half ? '兩下' : TURN[face][prime ? 1 : 0]);
+}
+function sentence(tok) {
+  const { face, kind, half, prime } = parts(tok);
+  const who = { outer: SIDE[face] + '一層', wide: SIDE[face] + '兩層一起', inner: SIDE[face] + '第二層，只轉中間' }[kind];
+  return who + '，' + (half ? '轉兩下' : VERB[face][prime ? 1 : 0]);
+}
+
+// ---- 課程 ----
+const inv = a => invert(parseAlg(a)).join(' ');
+const FLIP = "R U R' F R' F' R", FLIP_SAY = '上 左 下 順 下 逆 上';
+const PAIR_R = "Uw' R U R' Uw", PAIR_L = "Uw L' U' L Uw'";
+const OP = "Rw' U2 Lw F2 Lw' F2 Rw2 U2 Rw U2 Rw' U2 F2 Rw2 F2", PP = 'r2 U2 r2 Uw2 r2 u2';
+const SIDEWAYS = { L: 'W', R: 'Y', F: 'G', U: 'R', D: 'O', B: 'B' };
+const CENTERS_ONLY = `${PAIR_R} F R ${PAIR_L} U B' ${PAIR_R} L2 D ${PAIR_L} R' F ${PAIR_R}`;
+const THREE = "R U F' L D B' R2 U'";
+const LEVELS = [
+  { name: '暖身', color: 'W', lessons: [
+    { tab: '轉幾層', title: '一次轉幾層？', look: ['白色牌子：只轉<b>最外面一層</b>，跟三階一樣。', '黃色牌子寫「雙」：<b>兩層一起</b>轉。', '紅色牌子寫「夾心」：只轉<b>裡面那層</b>。'],
+      alg: "R R' Rw Rw' r r'", care: '夾心不好推的話，先轉「雙」，再把最外面那層轉回來，結果一樣。' },
+    { tab: '看箭頭', title: '看箭頭就知道怎麼轉', look: ['「右↑」就是右邊往上推。', '「頂←」就是最上面往左撥。', '拿你的方塊，跟著轉一次。'],
+      alg: "R R' L' L U U' F F'", care: '↻ 是照時鐘的方向，↺ 是相反方向。' },
+  ] },
+  { name: '拼中心', color: 'Y', lessons: [
+    { tab: '目標', title: '先拼白色，再拼黃色', look: ['每一面<b>中間 4 格</b>要同一個顏色。', '先拼白色，自己試試看，弄亂沒關係。', '再拼黃色，黃色要在白色的<b>正對面</b>。'], setup: CENTERS_ONLY, mask: 'centers' },
+    { tab: '拿好', title: '白色放左手，黃色放右手', look: ['這樣拿，白色和黃色就不會壞掉。', '綠色對著自己的時候，<b>上面紅、下面橘、後面藍</b>。', '忘記的話，拿一顆三階來對照。'], scheme: SIDEWAYS, mask: 'centers' },
+    { tab: '電梯：長條', title: '長條坐電梯', look: ['找到：前面<b>右邊</b>一條紅色，上面<b>左邊</b>一條綠色。', '它們要交換位置。'], chant: '電梯上樓，讓兩下，電梯下樓',
+      alg: "Rw U2 Rw'", say: '電梯上樓 讓兩下 電梯下樓', scheme: SIDEWAYS, mask: 'centers', care: '位置不一樣？先轉「前」或「頂」，把長條擺到跟圖一樣。' },
+    { tab: '電梯：一格', title: '一格坐電梯', look: ['找到：前面<b>右下角</b>一格紅色，上面<b>左後角</b>一格綠色。', '跟剛才一樣，只是中間<b>讓一下</b>就好。'], chant: '電梯上樓，讓一下，電梯下樓',
+      alg: "Rw U Rw'", say: '電梯上樓 讓一下 電梯下樓', scheme: SIDEWAYS, mask: 'centers', care: '差兩格、又在斜對角？這個口令做兩次。' },
+  ] },
+  { name: '找兄弟', color: 'O', lessons: [
+    { tab: '認兄弟', title: '兩個小邊塊是兄弟', look: ['顏色一樣的兩個小邊塊，叫做<b>兄弟</b>。', '把兄弟放到<b>前面的左邊和右邊</b>。', '再看高低：左邊高、右邊高，還是一樣高？'], setup: inv(PAIR_R), mask: 'pairL', care: '圖上只有兄弟和中心有顏色，灰色先不要管。' },
+    { tab: '左邊高', title: '左邊哥哥比較高', look: ['左邊的在<b>上面那格</b>，右邊的在<b>下面那格</b>。'], chant: '滑過去，上左下，滑回來', alg: PAIR_R, say: '滑過去 上 左 下 滑回來', mask: 'pairL',
+      care: '滑過去以後停一下：上面<b>最後面</b>那條，如果是已經配好的，先轉「頂」換一條沒配好的。' },
+    { tab: '右邊高', title: '右邊哥哥比較高', look: ['跟剛才左右相反，換<b>左手</b>做。'], chant: '滑過去，上右下，滑回來', alg: PAIR_L, say: '滑過去 上 右 下 滑回來', mask: 'pairR',
+      care: '一樣要停一下：上面<b>最後面</b>那條，要是還沒配好的。' },
+    { tab: '一樣高', title: '一樣高，先翻跟斗', look: ['兩個一樣高，不能配對。', '讓右邊的<b>翻一個跟斗</b>，就會變成一高一低。'], chant: '上左下，順下逆上', alg: FLIP, say: FLIP_SAY, setup: inv(FLIP + ' ' + PAIR_R), mask: 'pairL', end: '變成左邊高了！去做「左邊高」的口令。' },
+    { tab: '最後兩條', title: '只剩最後兩條', look: ['把兩條放在前面左右，讓兄弟<b>一樣高</b>。', '不一樣高？先翻一個跟斗。'], chant: '滑過去，翻跟斗，滑回來', alg: `Uw' ${FLIP} Uw`, say: `滑過去 ${FLIP_SAY} 滑回來`, mask: 'last2', care: '翻跟斗就是「上左下，順下逆上」。' },
+  ] },
+  { name: '變三階', color: 'G', lessons: [
+    { tab: '當三階', title: '現在它是三階了！', look: ['中間 4 格，看成 <b>1 格</b>。', '一對兄弟，看成 <b>1 條邊</b>。', '從白十字開始，用你會的三階方法解。'], setup: THREE, care: '<b>只能轉最外面一層</b>，轉到兩層就會散掉。' },
+  ] },
+  { name: '抓怪獸', color: 'R', lessons: [
+    { tab: '黃邊怪', title: '黃邊怪：黃十字做不出來', look: ['數一數，上面有幾條邊是黃色？', '<b>1 條或 3 條</b>，就是黃邊怪。', '把一條<b>不是黃色</b>的邊轉到前面，開始抓怪。'], chant: '單數抓怪，雙數不用', alg: OP, top: true, end: '抓到了！繼續做黃十字。', care: '這個很長，不用背。看著圖，一下一下跟著轉。' },
+    { tab: '交換怪', title: '交換怪：剩兩條要交換', look: ['頂層的角都好了，數一數有幾<b>面</b>整排都對。', '<b>2 面</b>：就是交換怪，做下面的口令。', '<b>1 面</b>：不是怪獸，用三階的方法做完。', '<b>0 面</b>：先做一次三階最後的公式再數。還是 0 面，才做下面的口令。'], chant: '每次都兩下：夾、頂、夾，雙、夾、夾頂', alg: PP, say: '夾 頂 夾 雙 夾 夾頂', top: true, end: '交換好了！還沒全部完成的話，再數一次有幾面。' },
+  ] },
+  { name: '口令小抄', color: 'B', lessons: [{ tab: '小抄', title: '口令小抄', sheet: true }] },
+];
+
+const $ = id => document.getElementById(id);
+const ALL = LEVELS.flatMap((v, lv) => v.lessons.map((c, i) => ({ ...c, lv, i, id: lv + '-' + i })));
+const isoSet = makeIso($('iso')), topSet = makeGrid($('topv'), TOP_SPEC, 6, 6, 32);
+$('topv').removeAttribute('width'); $('topv').removeAttribute('height');
+let at = 0, k = 0, timer = null, talk = false, done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem('cube4kid-done') || '[]')); at = Math.max(0, ALL.findIndex(c => c.id === localStorage.getItem('cube4kid-at'))); } catch (e) {}
+function save() { try { localStorage.setItem('cube4kid-done', JSON.stringify([...done])); localStorage.setItem('cube4kid-at', ALL[at].id); } catch (e) {} }
+
+const canTalk = 'speechSynthesis' in window;
+$('voice').hidden = !canTalk;
+function speak(text) {
+  if (!talk || !canTalk) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-TW'; u.rate = 0.9; speechSynthesis.speak(u);
+}
+const toks = () => parseAlg(ALL[at].alg), says = () => parseAlg(ALL[at].say);
+
+function drawChips() {
+  $('chips').replaceChildren(...toks().map((t, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = chipText(t);
+    if (says()[i]) { const s = document.createElement('small'); s.textContent = says()[i]; b.append(s); }
+    b.addEventListener('click', () => { stop(); k = i; draw(true); });
+    return b;
+  }));
+}
+function draw(loud) {
+  const c = ALL[at], ts = toks(), next = ts[k];
+  const state = stateFrom(c.setup ?? inv(c.alg || ''), ts.slice(0, k), c.scheme);
+  paint([isoSet, topSet], state, c.mask);
+  drawArrow($('iso'), 'iso', next); drawArrow($('topv'), 'top', next);
+  [...$('chips').children].forEach((b, i) => {
+    b.className = parts(ts[i]).kind + (i === k ? ' cur' : i < k ? ' done' : '');
+  });
+  const b = document.createElement('b'), word = says()[k];
+  if (next) { b.textContent = word || chipText(next); $('now').replaceChildren(b, sentence(next)); }
+  else { b.textContent = '完成！'; $('now').replaceChildren(b, c.end || ''); }
+  $('prev').disabled = k === 0; $('next').disabled = !next;
+  $('auto').textContent = timer ? '暫停' : '自動播放';
+  if (loud && ts.length) speak(next ? word || sentence(next) : '完成');
+}
+function stop() { clearInterval(timer); timer = null; }
+function open(n) {
+  stop(); at = n; k = 0; save();
+  const c = ALL[at];
+  $('title').textContent = c.title;
+  $('look').innerHTML = c.look ? '<ul>' + c.look.map(t => `<li>${t}</li>`).join('') + '</ul>' : '';
+  $('chant').textContent = c.chant ? '「' + c.chant + '」' : ''; $('chant').hidden = !c.chant;
+  $('care').innerHTML = c.care || ''; $('care').hidden = !c.care;
+  $('player').hidden = !c.alg;
+  $('topv').toggleAttribute('hidden', !c.top); $('topcap').hidden = !c.top;
+  $('lesson').hidden = !!c.sheet; $('sheet').hidden = !c.sheet;
+  $('levels').replaceChildren(...LEVELS.map((v, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = v.name;
+    b.style.background = `var(--s-${v.color})`;
+    if ('BR'.includes(v.color)) b.dataset.dark = '';
+    b.setAttribute('aria-current', i === c.lv);
+    b.addEventListener('click', () => open(ALL.findIndex(x => x.lv === i)));
+    return b;
+  }));
+  $('dots').hidden = LEVELS[c.lv].lessons.length < 2;
+  $('dots').replaceChildren(...ALL.filter(x => x.lv === c.lv).map(x => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = x.tab;
+    b.classList.toggle('ok', done.has(x.id)); b.setAttribute('aria-current', x.id === c.id);
+    b.addEventListener('click', () => open(ALL.indexOf(x)));
+    return b;
+  }));
+  $('back').disabled = at === 0; $('got').hidden = at === ALL.length - 1;
+  drawChips(); draw(false);
+}
+$('next').addEventListener('click', () => { stop(); if (k < toks().length) k++; draw(true); });
+$('prev').addEventListener('click', () => { stop(); if (k > 0) k--; draw(true); });
+$('again').addEventListener('click', () => { stop(); k = 0; draw(true); });
+$('auto').addEventListener('click', () => {
+  if (timer) { stop(); draw(); return; }
+  if (k >= toks().length) k = 0;
+  timer = setInterval(() => { k++; if (k >= toks().length) stop(); draw(true); }, 2200);
+  draw(true);
+});
+$('voice').addEventListener('click', () => {
+  talk = !talk; $('voice').textContent = '唸口令：' + (talk ? '開' : '關'); $('voice').setAttribute('aria-pressed', talk);
+  if (talk) draw(true); else speechSynthesis.cancel();
+});
+$('back').addEventListener('click', () => { if (at) { open(at - 1); scrollTo(0, 0); } });
+$('got').addEventListener('click', () => { done.add(ALL[at].id); open(Math.min(at + 1, ALL.length - 1)); scrollTo(0, 0); });
+
+$('sheet').innerHTML = '<h2>口令小抄</h2><div class="key"><span>白色：一層</span><span class="wide">黃色「雙」：兩層一起</span><span class="inner">紅色「夾心」：只轉裡面</span></div>' +
+  ALL.filter(c => c.alg && c.lv > 0).map(c => `<div><b>${c.title}</b><div class="say">${c.chant}</div><div class="chips">${parseAlg(c.alg).map(t => `<span class="${parts(t).kind}">${chipText(t)}</span>`).join('')}</div></div>`).join('') +
+  '<div>想自己亂轉練習？去<a href="四階魔術方塊教學.html">原本的四階教學</a>最下面的練習區。</div>';
+open(at);
+</script>
+</body>
+</html>
